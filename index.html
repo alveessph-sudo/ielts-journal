@@ -715,6 +715,111 @@ footer{border-top:1px solid rgba(139,123,255,.22)}
   .stats>*:last-child{grid-column:1/-1}
 }
 </style>
+
+<style id="writing-nav-animation-2026">
+/* ===== Navigation repair + Writing top button + exam picker + UI animation ===== */
+:root{--ij-header-h:118px}
+html{scroll-padding-top:calc(var(--ij-header-h) + 14px)}
+section[id],div[id="folders"]{scroll-margin-top:calc(var(--ij-header-h) + 14px)}
+/* Writing visible in main nav at normal widths; hide lower-priority links progressively instead */
+.nav-links .nav-link[href="#writing-practice"]{display:inline-flex;color:#FFD3E0;font-weight:800}
+@media(max-width:1500px){.nav-links .nav-link[href="#band-descriptors"],.nav-links .nav-link[href="#top-videos"]{display:none}}
+@media(max-width:1320px){.nav-links .nav-link[href="#follow"],.nav-links .nav-link[href="#enroll"]{display:none}}
+@media(max-width:1180px){.nav-links .nav-link[href="#introduction"],.nav-links .nav-link[href="#youtube-videos"]{display:none}}
+@media(max-width:1100px){
+ .nav-links .nav-link{display:none!important}
+ .subnav{display:block!important}
+}
+.subnav a{position:relative}
+.nav-link,.subnav a{position:relative}
+.nav-link::after,.subnav a::after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:99px;background:linear-gradient(90deg,#FFB703,#FF5D8F,#2EC4B6);transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.22,.9,.28,1)}
+.nav-link:hover::after,.nav-link.active::after,.subnav a:hover::after,.subnav a.active::after{transform:scaleX(1)}
+.nav-link.active,.subnav a.active{color:#fff;background:rgba(139,123,255,.18);box-shadow:inset 0 0 0 1px rgba(139,123,255,.45)}
+.subnav a[href="#writing-practice"]{color:#FFD3E0;font-weight:800;border-color:rgba(255,93,143,.55);background:rgba(255,93,143,.14)}
+/* Hero Writing Practice top button */
+.btn-writing-hero{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font:800 .95rem/1.15 'Poppins',sans-serif;color:#fff;text-decoration:none;cursor:pointer;padding:.95rem 1.5rem;border-radius:99px;min-height:52px;box-sizing:border-box;border:1px solid rgba(255,143,180,.85);background:linear-gradient(120deg,#FF5D8F,#8B7BFF 58%,#2EC4B6);background-size:180% 100%;box-shadow:0 18px 42px -14px rgba(255,93,143,.95),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .22s cubic-bezier(.22,.9,.28,1),box-shadow .22s ease,background-position .45s ease}
+.btn-writing-hero:hover,.btn-writing-hero:focus-visible{transform:translateY(-2px);background-position:100% 0;box-shadow:0 24px 50px -16px rgba(139,123,255,.95),0 0 0 4px rgba(255,93,143,.16)}
+.btn-writing-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-120%);transition:transform .65s ease;pointer-events:none}
+.btn-writing-hero:hover::after{transform:translateX(120%)}
+.btn-writing-hero .ic{filter:drop-shadow(0 0 8px rgba(255,255,255,.85))}
+.wp-hero-count{font-size:.72rem;font-weight:800;padding:.28rem .55rem;border-radius:99px;background:rgba(7,11,26,.34);border:1px solid rgba(255,255,255,.35)}
+@media(max-width:720px){.hero-actions .btn-writing-hero{grid-column:1/-1;min-height:54px}}
+/* Button shine + lift, tasteful */
+.btn-primary,.btn-secondary,.btn-rp,.wx-start,.wp-act,.wx-tool,.wx-navbtn{position:relative}
+.btn-primary:active,.btn-secondary:active,.btn-rp:active,.btn-writing-hero:active,.wx-start:active{transform:translateY(0) scale(.985)}
+/* Reveal + card entrance animations (transform/opacity only) */
+@keyframes ijFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ijPop{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
+.ij-anim{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.22,.9,.28,1),transform .65s cubic-bezier(.22,.9,.28,1)}
+.ij-anim.in{opacity:1;transform:translateY(0)}
+.test-card,.folder,.wp-item,.wx-drawer-item{animation:ijFadeUp .45s cubic-bezier(.22,.9,.28,1) both}
+.test-card:nth-child(2),.folder:nth-child(2),.wp-item:nth-child(2){animation-delay:.04s}
+.test-card:nth-child(3),.folder:nth-child(3),.wp-item:nth-child(3){animation-delay:.08s}
+.test-card:nth-child(4),.folder:nth-child(4),.wp-item:nth-child(4){animation-delay:.12s}
+.test-card:nth-child(n+5),.folder:nth-child(n+5),.wp-item:nth-child(n+5){animation-delay:.16s}
+.faq details[open]>*:not(summary){animation:ijFadeUp .35s ease both}
+.faq summary{cursor:pointer;transition:color .2s ease}
+.faq summary:hover{color:#fff}
+.wp-tab,.wp-chip,.wx-drawer-tab,.wx-drawer-chip{transition:transform .18s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.wp-tab:hover,.wp-chip:hover{transform:translateY(-1px)}
+.wp-item{transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.wp-item:hover{transform:translateX(3px)}
+/* Writing section polish */
+.wp-shell{overflow:hidden}
+.wp-shell::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(620px 260px at 8% -8%,rgba(255,93,143,.20),transparent 62%),radial-gradient(620px 280px at 96% 0%,rgba(46,196,182,.16),transparent 62%)}
+.wp-shell>*{position:relative}
+.wx-mode{transition:transform .24s cubic-bezier(.22,.9,.28,1),box-shadow .24s ease,border-color .24s ease}
+.wx-mode:hover{transform:translateY(-4px);border-color:rgba(255,143,180,.65)}
+.wp-figure img{transition:transform .35s ease}
+.wp-figure:hover img{transform:scale(1.012)}
+.wp-words.reached b,.wx-words.reached b{display:inline-block;animation:ijPop .45s ease}
+/* Exam page entrance, question switch, focus mode */
+.wx-exam.open{animation:ijExamIn .38s cubic-bezier(.22,.9,.28,1) both}
+@keyframes ijExamIn{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}
+.wx-work.wx-qswitch .wx-qpanel,.wx-work.wx-qswitch .wx-apanel{animation:ijFadeUp .34s cubic-bezier(.22,.9,.28,1) both}
+.wx-exam.wx-focus .wx-qpanel,.wx-exam.wx-focus .wx-divider{display:none!important}
+.wx-exam.wx-focus .wx-apanel{flex:1 1 100%;max-width:1180px;width:100%;margin:0 auto}
+.wx-exam.wx-focus .wx-text{font-size:calc(1.14rem * var(--wx-fs,1))}
+.wx-questions-btn{background:linear-gradient(120deg,rgba(255,93,143,.28),rgba(139,123,255,.28))!important;border-color:rgba(255,143,180,.65)!important;font-weight:850}
+.wx-words.celebrate b{animation:ijPop .55s ease;text-shadow:0 0 26px rgba(74,222,128,.95)}
+/* In-exam question drawer */
+.wx-drawer-backdrop{position:absolute;inset:0;z-index:8;background:rgba(3,5,14,.58);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .28s ease}
+.wx-drawer-backdrop.open{opacity:1;pointer-events:auto}
+.wx-drawer{position:absolute;z-index:9;top:0;left:0;bottom:0;width:min(430px,94vw);display:flex;flex-direction:column;gap:.75rem;padding:1.05rem;background:linear-gradient(165deg,rgba(24,20,58,.98),rgba(7,11,26,.98) 58%);border-right:1px solid rgba(255,143,180,.45);box-shadow:34px 0 80px -34px rgba(0,0,0,.95);transform:translateX(-104%);transition:transform .34s cubic-bezier(.22,.9,.28,1);color:var(--text)}
+.wx-exam[data-theme="light"] .wx-drawer{background:#fff;color:#141a2e}
+.wx-exam[data-theme="contrast"] .wx-drawer{background:#000;color:#ffe600;border-right-color:#ffe600}
+.wx-drawer.open{transform:translateX(0)}
+.wx-drawer-head{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start}
+.wx-drawer-head h3{margin:.12rem 0 .25rem;font-size:1.35rem}
+.wx-drawer-head p{margin:0;color:var(--text-muted);font-size:.9rem;line-height:1.55}
+.wx-drawer .wx-kicker{font-size:.68rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase;color:var(--pink)}
+.wx-drawer-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.wx-drawer-tabs button{min-height:50px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.055);color:inherit;font:inherit;font-weight:850;cursor:pointer;transition:transform .18s ease,background .2s ease}
+.wx-drawer-tabs button.on{background:linear-gradient(120deg,#FF5D8F,#8B7BFF);color:#fff;border-color:transparent;box-shadow:0 14px 30px -14px rgba(255,93,143,.95)}
+.wx-drawer-search{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:inherit;padding:.72rem .9rem;font:inherit}
+.wx-drawer-chips{display:flex;flex-wrap:wrap;gap:.42rem}
+.wx-drawer-chip{min-height:42px;padding:.42rem .68rem;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.045);color:inherit;font:inherit;font-size:.78rem;font-weight:750;cursor:pointer}
+.wx-drawer-chip.on{background:linear-gradient(120deg,#8B7BFF,#2EC4B6);color:#fff;border-color:transparent}
+.wx-drawer-list{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:.5rem;padding-right:.2rem;scrollbar-width:thin}
+.wx-drawer-item{display:block;width:100%;text-align:left;padding:.82rem .9rem;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;font:inherit;cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.wx-drawer-item:hover{transform:translateX(3px);border-color:rgba(255,143,180,.75)}
+.wx-drawer-item.on{border-color:rgba(46,196,182,.9);background:linear-gradient(140deg,rgba(46,196,182,.18),rgba(255,93,143,.13));box-shadow:inset 3px 0 0 var(--teal)}
+.wx-drawer-item b{display:flex;align-items:center;gap:.45rem;font-size:.9rem;line-height:1.35}
+.wx-drawer-item small{display:block;margin-top:.3rem;color:var(--text-muted);font-size:.8rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wx-drawer-empty{color:var(--text-muted);padding:1rem .2rem}
+@media(max-width:860px){
+ .wx-drawer{width:min(430px,100vw)}
+ .wx-tools .wx-tool{padding:.48rem .58rem}
+ #wxHideBtn,#wxHelpBtn{display:none}
+ .wx-exam.wx-focus .wx-apanel{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .ij-anim,.test-card,.folder,.wp-item,.wx-drawer-item,.wx-exam.open,.wx-work.wx-qswitch .wx-qpanel,.wx-work.wx-qswitch .wx-apanel{animation:none!important;transition:none!important;opacity:1;transform:none}
+ .btn-writing-hero::after{display:none}
+ .wx-drawer,.wx-drawer-backdrop{transition:none}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -747,7 +852,7 @@ footer{border-top:1px solid rgba(139,123,255,.22)}
     <a href="#programs" class="nav-link">Courses</a>
     <a href="#routine-home" class="nav-link" onclick="openRoutine();return false">Routine</a>
     <a href="#study-materials" class="nav-link">Materials</a>
-    <a href="#writing-practice" class="nav-link">Writing Practice with Recent Question</a>
+    <a href="#writing-practice" class="nav-link">Writing Practice</a>
     <a href="#band-calculators" class="nav-link">Calculators</a>
     <a href="#band-descriptors" class="nav-link">Band Descriptors</a>
     <a href="#top-videos" class="nav-link">Top Videos</a>
@@ -758,7 +863,7 @@ footer{border-top:1px solid rgba(139,123,255,.22)}
    <a href="https://wa.me/8801987159563?text=Assalamu%20Alaikum%20Ashraful%20Islam%20Bhaiya,%20I%20am%20practicing%20from%20the%20IELTS%20Journal%20Hub!" target="_blank" rel="noopener noreferrer" class="btn-primary"><svg class="ic"><use href="#i-chat"/></svg><span>WhatsApp support</span></a>
   </nav>
  </div>
- <div class="subnav" aria-label="Sections"><div class="wrap"><a href="#introduction">About</a><a href="#practice-library">Tests</a><a href="#practice-library" class="rp-link" onclick="goSkill('reading-practice')">Reading Practice</a><a href="#practice-library" onclick="goSkill('passage-drills')">Passage Drills</a><a href="#programs">Courses</a><a href="#routine-home" onclick="openRoutine();return false">Routine</a><a href="#study-materials">Materials</a><a href="#writing-practice">Writing Practice with Recent Question</a><a href="#band-calculators">Calculators</a><a href="#band-descriptors">Band Descriptors</a><a href="#top-videos">Top Videos</a><a href="#youtube-videos">YouTube</a><a href="#follow">Community</a><a href="#faq">FAQ</a><a href="#enroll">Inquiry</a></div></div>
+ <div class="subnav" aria-label="Sections"><div class="wrap"><a href="#introduction">About</a><a href="#practice-library">Tests</a><a href="#practice-library" class="rp-link" onclick="goSkill('reading-practice')">Reading Practice</a><a href="#practice-library" onclick="goSkill('passage-drills')">Passage Drills</a><a href="#programs">Courses</a><a href="#routine-home" onclick="openRoutine();return false">Routine</a><a href="#study-materials">Materials</a><a href="#writing-practice">Writing Practice</a><a href="#band-calculators">Calculators</a><a href="#band-descriptors">Band Descriptors</a><a href="#top-videos">Top Videos</a><a href="#youtube-videos">YouTube</a><a href="#follow">Community</a><a href="#faq">FAQ</a><a href="#enroll">Inquiry</a></div></div>
 </header>
 
 <main>
@@ -773,7 +878,8 @@ footer{border-top:1px solid rgba(139,123,255,.22)}
    <div class="actions hero-actions">
     <a href="#practice-library" class="btn-primary"><svg class="ic"><use href="#i-play"/></svg>Our tests</a>
     <a href="#practice-library" class="btn-rp" onclick="goSkill('reading-practice')" aria-label="Open Reading Practice, 50 tests"><svg class="ic"><use href="#i-book"/></svg>Reading Practice<span class="rp-count">50 tests</span></a>
-    <a href="#programs" class="btn-secondary">Our courses</a>
+    <a href="#writing-practice" class="btn-writing-hero" aria-label="Open Writing Practice with Recent Question"><svg class="ic"><use href="#i-pen"/></svg>Writing Practice<span class="wp-hero-count">98 questions</span></a>
+     <a href="#programs" class="btn-secondary">Our courses</a>
     <a href="#routine-home" class="btn-secondary" onclick="openRoutine();return false">Daily routine</a>
    </div>
    <div class="stats">
@@ -1238,6 +1344,8 @@ footer{border-top:1px solid rgba(139,123,255,.22)}
   <div class="wx-clockbox"><div class="wx-clock" id="wxClock" aria-label="Time remaining">60:00</div><div class="wx-clock-sub" id="wxClockSub">Time remaining</div></div>
   <div class="wx-tools">
    <input class="wx-candidate" id="wxCandidate" type="text" placeholder="Candidate name" aria-label="Candidate name" autocomplete="name">
+   <button type="button" class="wx-tool wx-questions-btn" id="wxQuestionsBtn" aria-haspopup="true" aria-expanded="false">☰ Questions</button>
+   <button type="button" class="wx-tool" id="wxFocusBtn" aria-pressed="false">Focus write</button>
    <button type="button" class="wx-tool" id="wxPauseBtn">Pause</button>
    <button type="button" class="wx-tool" id="wxHideBtn">Hide</button>
    <button type="button" class="wx-tool" id="wxSettingsBtn" aria-haspopup="true">Settings</button>
@@ -1291,11 +1399,23 @@ footer{border-top:1px solid rgba(139,123,255,.22)}
   </section>
   <div class="wx-hidecover" id="wxHideCover"><div><h2>Screen hidden</h2><p>The clock keeps running, just like the real test.</p><button type="button" class="wx-start" id="wxResumeBtn">Resume test</button></div></div>
  </div>
+ <div class="wx-drawer-backdrop" id="wxDrawerBackdrop"></div>
+ <aside class="wx-drawer" id="wxDrawer" role="dialog" aria-modal="false" aria-label="Choose any writing question" aria-hidden="true">
+  <div class="wx-drawer-head"><div><span class="wx-kicker">Recent questions</span><h3>Choose any question</h3><p id="wxDrawerNote">Switch freely — every draft auto-saves.</p></div><button type="button" class="wx-tool" id="wxDrawerClose" aria-label="Close question picker">✕</button></div>
+  <div class="wx-drawer-tabs" role="tablist" aria-label="Writing task">
+   <button type="button" id="wxDrawerTab1" role="tab">Task 1 · 24</button>
+   <button type="button" id="wxDrawerTab2" role="tab">Task 2 · 74</button>
+  </div>
+  <input type="search" class="wx-drawer-search" id="wxDrawerSearch" placeholder="Search topic or type…" aria-label="Search writing questions">
+  <div class="wx-drawer-chips" id="wxDrawerChips" aria-label="Filter questions"></div>
+  <div class="wx-drawer-list" id="wxDrawerList" aria-label="Writing questions"></div>
+ </aside>
  <div class="wx-summary" id="wxSummary"></div>
  <div class="wx-bottom" id="wxBottom">
   <button type="button" class="wx-navbtn" id="wxPrev" aria-label="Previous">←</button>
   <span id="wxNavBtns" style="display:flex;gap:.45rem;flex-wrap:wrap"></span>
   <button type="button" class="wx-navbtn" id="wxNext" aria-label="Next">→</button>
+  <button type="button" class="wx-tool wx-questions-btn" id="wxQuestionsBtnBottom">☰ Questions</button>
   <button type="button" class="wx-tool" id="wxFlagBtn">⚑ Review</button>
   <span class="spacer"></span>
   <span class="wx-mini" id="wxBottomWords">Words: 0</span>
@@ -1935,9 +2055,9 @@ function renderFolders(){
 function resetStatusButtons(){ document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all')); }
 function openFolder(t){
   folder = t; currentFilter = 'all'; resetStatusButtons(); clearSearch();
-  document.getElementById('practice-library').scrollIntoView({ behavior: 'smooth' });
+  if(window.ijScrollToId)window.ijScrollToId('practice-library',false);else document.getElementById('practice-library').scrollIntoView({behavior:'smooth'});
 }
-function closeFolder(){ folder = null; currentFilter = 'all'; resetStatusButtons(); clearSearch(); }
+function closeFolder(){ folder = null; currentFilter = 'all'; resetStatusButtons(); clearSearch(); if(window.ijScrollToId)window.ijScrollToId('folders',false); }
 function updateViews(){
   updatePreviewVisibility();
   const q = document.getElementById('testSearch').value.trim();
@@ -2728,7 +2848,7 @@ var textEl=$('wxText'),wordsEl=$('wxWords'),wordsWrap=$('wxWordsWrap'),targetEl=
 var savedEl=$('wxSaved'),navBtns=$('wxNavBtns'),bottomWords=$('wxBottomWords'),summaryEl=$('wxSummary'),workEl=$('wxWork'),bottomEl=$('wxBottom');
 var DUR={1:20*60,2:40*60},TARGET={1:150,2:250};
 var mode='single',queue=[],idx=0,secondsLeft=3600,duration=3600,running=false,endAt=0,tickId=null,started=false,finished=false,lastWarn=0;
-var matImages=null,saveId=null,noteId=null;
+var matImages=null,saveId=null,noteId=null,pickerTask=1,pickerFilter='all',pickerQuery='',reachedFor=null,examPushed=false;
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
@@ -2779,6 +2899,8 @@ function updateCounts(){
  var t=textEl.value,w=countWords(t),target=TARGET[q.task];
  wordsEl.textContent=w;targetEl.textContent='/ '+target+'+ minimum';
  wordsWrap.classList.toggle('reached',w>=target);
+ if(w>=target&&reachedFor!==q.id){reachedFor=q.id;wordsWrap.classList.remove('celebrate');void wordsWrap.offsetWidth;wordsWrap.classList.add('celebrate');showBanner('Word minimum reached ✓ Keep going — quality matters more than length.');}
+ if(w<target&&reachedFor===q.id)reachedFor=null;
  progEl.style.width=Math.min(100,Math.round(w/target*100))+'%';
  miniEl.textContent='Paragraphs '+countParagraphs(t)+' · Sentences '+countSentences(t)+' · Characters '+t.length;
  bottomWords.textContent='Words: '+w;
@@ -2794,7 +2916,7 @@ function renderNav(){
   b.addEventListener('click',function(){goTo(i);});
   navBtns.appendChild(b);
  });
- $('wxPrev').disabled=idx<=0;$('wxNext').disabled=idx>=queue.length-1;
+ $('wxPrev').disabled=mode==='full'&&idx<=0;$('wxNext').disabled=mode==='full'&&idx>=queue.length-1;
  var q=current();
  $('wxFlagBtn').textContent=q&&flags().indexOf(q.id)>=0?'⚑ Flagged':'⚑ Review';
 }
@@ -2814,6 +2936,8 @@ function renderQuestion(){
  else{figEl.hidden=true;imgEl.removeAttribute('src');}
  if(q.table){tableEl.innerHTML=q.table;tableEl.hidden=false;}else{tableEl.innerHTML='';tableEl.hidden=true;}
  textEl.value=draftOf(q);textEl.readOnly=finished;
+ workEl.classList.remove('wx-qswitch');void workEl.offsetWidth;workEl.classList.add('wx-qswitch');
+ if($('wxDrawer').classList.contains('open'))renderExamPicker();
  $('wxAnswerTitle').textContent='Your answer — Task '+q.task;
  savedEl.textContent=textEl.value?'Draft restored ✓':'Autosave on';
  $('wxNotesText').value=lsGet('ij-writing-note-'+q.id)||'';
@@ -2831,24 +2955,25 @@ function openExam(newMode,qs,hash){
  mode=newMode;queue=qs;idx=0;finished=false;lastWarn=0;
  duration=mode==='full'?3600:DUR[qs[0].task];secondsLeft=duration;
  summaryEl.classList.remove('open');summaryEl.innerHTML='';
+ exam.classList.remove('wx-focus');$('wxFocusBtn').textContent='Focus write';$('wxFocusBtn').setAttribute('aria-pressed','false');closeExamPicker();reachedFor=null;
  workEl.style.display='';bottomEl.style.display='';
  exam.classList.add('open');document.body.classList.add('wx-lock');
  exam.setAttribute('data-mtab','question');syncMobileTabs();
  applySettings();
  renderQuestion();startTimer();
- if(hash){try{history.replaceState(null,'','#'+hash);}catch(e){}}
+ if(hash){try{if(location.hash==='#'+hash)history.replaceState({ijExam:1},'','#'+hash);else history.pushState({ijExam:1},'','#'+hash);examPushed=true;}catch(e){}}
  setTimeout(function(){if(window.innerWidth>860)textEl.focus();},60);
 }
 function closeExam(force){
  if(!force&&running&&started&&!finished){
   if(!window.confirm('Exit the exam page? Your draft is auto-saved, but the timer will stop.'))return;
  }
- pauseTimer();saveDraftNow();
- exam.classList.remove('open');document.body.classList.remove('wx-lock');
+ pauseTimer();saveDraftNow();closeExamPicker();
+ exam.classList.remove('open','wx-focus');document.body.classList.remove('wx-lock');
  $('wxSettings').classList.remove('open');$('wxHelp').classList.remove('open');$('wxHideCover').classList.remove('open');
  if(location.hash.indexOf('#writing-exam')===0){try{history.replaceState(null,'','#writing-practice');}catch(e){}}
  var sec=document.getElementById('writing-practice');
- if(sec)sec.scrollIntoView({block:'start'});
+ if(sec){if(window.ijScrollToId)window.ijScrollToId('writing-practice',false);else sec.scrollIntoView({behavior:'smooth',block:'start'});}
 }
 function finish(auto){
  if(finished&&!auto)return;
@@ -2908,6 +3033,109 @@ function copyText(t,btn){
  else fallback();
  function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
 }
+
+/* In-exam free question picker + focus mode */
+function pickerChipDefs(){
+ if(pickerTask===1)return [['all','All 24']];
+ return [['all','All 74'],['recent','Recent Sets'],['Agree / Disagree','Agree / Disagree'],['Problem & Solution','Problem & Solution'],['Double Question','Double Question'],['Advantages & Disadvantages','Advantages'],['Positive / Negative','Positive / Negative']];
+}
+function pickerVisible(){
+ var all=pickerTask===1?DATA.task1:DATA.task2;
+ return all.filter(function(q){
+  if(pickerTask===2&&pickerFilter==='recent'&&!q.set)return false;
+  if(pickerTask===2&&pickerFilter!=='all'&&pickerFilter!=='recent'&&q.type!==pickerFilter)return false;
+  if(pickerQuery&&(q.label+' '+q.type+' '+q.prompt.join(' ')).toLowerCase().indexOf(pickerQuery)<0)return false;
+  return true;
+ });
+}
+function renderExamPicker(){
+ var cur=current();
+ $('wxDrawerTab1').classList.toggle('on',pickerTask===1);
+ $('wxDrawerTab2').classList.toggle('on',pickerTask===2);
+ $('wxDrawerTab1').setAttribute('aria-selected',pickerTask===1?'true':'false');
+ $('wxDrawerTab2').setAttribute('aria-selected',pickerTask===2?'true':'false');
+ $('wxDrawerNote').textContent=mode==='full'
+  ?'Full exam: choosing a question replaces that Part; the 60:00 clock keeps running.'
+  :'Single task: choosing a question starts its 20:00 / 40:00 timer. Drafts auto-save.';
+ var chips=$('wxDrawerChips');chips.innerHTML='';
+ pickerChipDefs().forEach(function(c){
+  var b=document.createElement('button');b.type='button';b.className='wx-drawer-chip'+(pickerFilter===c[0]?' on':'');b.textContent=c[1];
+  b.addEventListener('click',function(){pickerFilter=c[0];renderExamPicker();});
+  chips.appendChild(b);
+ });
+ var list=$('wxDrawerList');list.innerHTML='';
+ var qs=pickerVisible();
+ if(!qs.length){var e=document.createElement('div');e.className='wx-drawer-empty';e.textContent='No question matches your search.';list.appendChild(e);return;}
+ qs.forEach(function(q){
+  var b=document.createElement('button');b.type='button';
+  b.className='wx-drawer-item'+(cur&&cur.id===q.id?' on':'');
+  var t=document.createElement('b');
+  if(draftOf(q)){var dot=document.createElement('span');dot.className='wp-dot';dot.title='Draft saved';t.appendChild(dot);}
+  t.appendChild(document.createTextNode(q.label));
+  var sm=document.createElement('small');sm.textContent=q.type+' · '+q.prompt[0];
+  b.appendChild(t);b.appendChild(sm);
+  b.setAttribute('aria-current',cur&&cur.id===q.id?'true':'false');
+  b.addEventListener('click',function(){switchQuestion(q);});
+  list.appendChild(b);
+ });
+}
+function openExamPicker(){
+ var q=current();if(q)pickerTask=q.task;
+ renderExamPicker();
+ $('wxDrawer').classList.add('open');$('wxDrawer').setAttribute('aria-hidden','false');
+ $('wxDrawerBackdrop').classList.add('open');
+ $('wxQuestionsBtn').setAttribute('aria-expanded','true');
+ setTimeout(function(){var on=$('wxDrawerList').querySelector('.wx-drawer-item.on');if(on)on.scrollIntoView({block:'center'});},80);
+}
+function closeExamPicker(){
+ $('wxDrawer').classList.remove('open');$('wxDrawer').setAttribute('aria-hidden','true');
+ $('wxDrawerBackdrop').classList.remove('open');
+ $('wxQuestionsBtn').setAttribute('aria-expanded','false');
+}
+function switchQuestion(q){
+ if(!q||finished)return;
+ var cur=current();
+ if(cur&&cur.id===q.id){closeExamPicker();return;}
+ saveDraftNow();
+ if(mode==='full'){
+  var slot=q.task-1;
+  queue[slot]=q;idx=slot;reachedFor=null;
+  renderQuestion();closeExamPicker();
+  showBanner('Part '+q.task+' question changed — 60:00 clock keeps running.');
+  if(window.innerWidth<=860){exam.setAttribute('data-mtab','question');syncMobileTabs();}
+  return;
+ }
+ var elapsed=duration-secondsLeft;
+ if(running&&started&&elapsed>5){
+  if(!window.confirm('Switch question? Your draft is auto-saved. The timer will restart at '+(q.task===1?'20:00':'40:00')+' for the new question.'))return;
+ }
+ queue=[q];idx=0;reachedFor=null;duration=DUR[q.task];secondsLeft=duration;lastWarn=0;finished=false;
+ try{history.replaceState({ijExam:1},'','#writing-exam/'+q.id);}catch(e){}
+ renderQuestion();closeExamPicker();startTimer();paintClock();
+ showBanner('Task '+q.task+' loaded — timer '+(q.task===1?'20:00':'40:00')+'.');
+ if(window.innerWidth<=860){exam.setAttribute('data-mtab','question');syncMobileTabs();}
+}
+function stepQuestion(dir){
+ if(mode==='full'){goTo(idx+dir);return;}
+ var all=DATA.task1.concat(DATA.task2),cur=current(),i=all.indexOf(cur);
+ var n=all[(i+dir+all.length)%all.length];
+ switchQuestion(n);
+}
+function toggleFocus(){
+ var on=exam.classList.toggle('wx-focus');
+ $('wxFocusBtn').setAttribute('aria-pressed',on?'true':'false');
+ $('wxFocusBtn').textContent=on?'Show question':'Focus write';
+ if(on){exam.setAttribute('data-mtab','write');syncMobileTabs();setTimeout(function(){textEl.focus();},80);}
+}
+$('wxQuestionsBtn').addEventListener('click',openExamPicker);
+$('wxQuestionsBtnBottom').addEventListener('click',openExamPicker);
+$('wxDrawerClose').addEventListener('click',closeExamPicker);
+$('wxDrawerBackdrop').addEventListener('click',closeExamPicker);
+$('wxDrawerTab1').addEventListener('click',function(){pickerTask=1;pickerFilter='all';renderExamPicker();});
+$('wxDrawerTab2').addEventListener('click',function(){pickerTask=2;pickerFilter='all';renderExamPicker();});
+$('wxDrawerSearch').addEventListener('input',function(){pickerQuery=this.value.trim().toLowerCase();renderExamPicker();});
+$('wxFocusBtn').addEventListener('click',toggleFocus);
+
 /* settings */
 function applySettings(){
  var fs=parseFloat(lsGet('ij-writing-textsize')||'1');if(!(fs>0))fs=1;
@@ -2934,8 +3162,8 @@ $('wxHideBtn').addEventListener('click',function(){$('wxHideCover').classList.ad
 $('wxResumeBtn').addEventListener('click',function(){$('wxHideCover').classList.remove('open');});
 $('wxPauseBtn').addEventListener('click',function(){if(finished)return;if(running)pauseTimer();else startTimer();});
 $('wxExitBtn').addEventListener('click',function(){closeExam(false);});
-$('wxPrev').addEventListener('click',function(){goTo(idx-1);});
-$('wxNext').addEventListener('click',function(){goTo(idx+1);});
+$('wxPrev').addEventListener('click',function(){stepQuestion(-1);});
+$('wxNext').addEventListener('click',function(){stepQuestion(1);});
 $('wxFinishBtn').addEventListener('click',function(){
  var q=current(),w=countWords(textEl.value);
  var warn=queue.some(function(x){return countWords(draftOf(x))<TARGET[x.task];});
@@ -3024,6 +3252,8 @@ document.addEventListener('keydown',function(e){
  if(!exam.classList.contains('open'))return;
  if(e.key==='Escape'){
   if($('wxZoom').classList.contains('open')){$('wxZoom').classList.remove('open');return;}
+  if($('wxDrawer').classList.contains('open')){closeExamPicker();return;}
+  if(exam.classList.contains('wx-focus')){toggleFocus();return;}
   if($('wxSettings').classList.contains('open')||$('wxHelp').classList.contains('open')){togglePop('none');return;}
   closeExam(false);
  }
@@ -3066,15 +3296,111 @@ function fromHash(){
 }
 window.addEventListener('hashchange',function(){
  if(location.hash.indexOf('#writing-exam')===0&&!exam.classList.contains('open'))fromHash();
+ else if(location.hash.indexOf('#writing-exam')!==0&&exam.classList.contains('open'))closeExam(true);
+});
+window.addEventListener('popstate',function(){
+ if(exam.classList.contains('open')&&location.hash.indexOf('#writing-exam')!==0)closeExam(true);
 });
 fromHash();
 window.__wxTest={countWords:countWords,fmt:fmt,pairedSets:pairedSets,
  openSingle:window.openWritingExam,openFull:window.openWritingFullExam,
  getState:function(){return{mode:mode,idx:idx,queue:queue.map(function(q){return q.id;}),secondsLeft:secondsLeft,running:running,finished:finished};},
- goTo:goTo,finish:finish,close:function(){closeExam(true);},
+ goTo:goTo,finish:finish,close:function(){closeExam(true);},switchQuestion:switchQuestion,openPicker:openExamPicker,closePicker:closeExamPicker,toggleFocus:toggleFocus,renderPicker:renderExamPicker,
  dataCounts:{task1:DATA.task1.length,task2:DATA.task2.length}};
 })();
 </script>
 
+
+<script id="navigation-animation-2026-js">
+(function(){
+'use strict';
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function headerH(){var h=document.querySelector('header');return h?Math.round(h.getBoundingClientRect().height):118;}
+function setHeaderVar(){document.documentElement.style.setProperty('--ij-header-h',headerH()+'px');}
+setHeaderVar();window.addEventListener('resize',setHeaderVar,{passive:true});
+window.addEventListener('load',setHeaderVar);
+function setActive(id){
+ document.querySelectorAll('.nav-link,.subnav a').forEach(function(a){
+  var on=a.getAttribute('href')==='#'+id;
+  a.classList.toggle('active',on);
+  if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+ });
+}
+function revealWithin(el){
+ if(!el)return;
+ el.querySelectorAll('.rv,.ij-anim').forEach(function(x){x.classList.add('in');});
+}
+function scrollToId(id,push){
+ var el=document.getElementById(id);if(!el)return false;
+ setHeaderVar();revealWithin(el);
+ var y=el.getBoundingClientRect().top+window.scrollY-headerH()-14;
+ window.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});
+ if(push!==false){try{history.pushState({ijNav:id},'','#'+id);}catch(e){}}
+ setActive(id);
+ return true;
+}
+window.ijScrollToId=scrollToId;
+document.addEventListener('click',function(e){
+ var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+ if(!a)return;
+ if(a.closest('#matReader,#wxExam,.viewer-modal,#routine,#fmOv')||a.getAttribute('data-target'))return; /* overlay-internal links own their scrolling */
+ var href=a.getAttribute('href')||'';
+ if(href==='#'){e.preventDefault();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});try{history.pushState({},'',location.pathname+location.search);}catch(err){}setActive('');return;}
+ if(href.indexOf('#writing-exam')===0)return;
+ var id=decodeURIComponent(href.slice(1));
+ if(!document.getElementById(id))return;
+ var oc=a.getAttribute('onclick')||'';
+ if(oc.indexOf('openRoutine')>=0)return; /* routine modal handler owns this */
+ e.preventDefault();
+ var go=oc.match(/goSkill\('([^']+)'\)/);
+ if(go&&typeof window.goSkill==='function'){
+  window.goSkill(go[1]); /* openFolder uses ijScrollToId: one smooth scroll only */
+  try{history.pushState({ijNav:'practice-library'},'','#practice-library');}catch(err){}
+  setActive('practice-library');return;
+ }
+ if(id==='band-descriptors'){
+  /* existing descriptor listener opens the collapse; scroll after layout expands */
+  setTimeout(function(){scrollToId(id,true);},60);return;
+ }
+ scrollToId(id,true);
+});
+window.addEventListener('hashchange',function(){
+ var id=(location.hash||'').slice(1);
+ if(!id||id.indexOf('writing-exam')===0)return;
+ if(document.getElementById(id))setTimeout(function(){scrollToId(id,false);},30);
+});
+/* Active section highlighting */
+try{
+ var ids=['introduction','practice-library','programs','routine-home','study-materials','writing-practice','band-calculators','band-descriptors','top-videos','youtube-videos','follow','faq','enroll'];
+ var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){if(en.isIntersecting)setActive(en.target.id);});
+ },{rootMargin:'-28% 0px -62% 0px',threshold:0});
+ ids.forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+}catch(e){}
+/* Premium reveal for blocks not covered by the older reveal pass */
+try{
+ if(!reduce&&'IntersectionObserver' in window){
+  var targets=document.querySelectorAll('.wp-shell,.wx-mode,.mat-card,.tv-card,.lib-sq,.wp-tab');
+  var io2=new IntersectionObserver(function(entries){
+   entries.forEach(function(en){
+    if(en.isIntersecting){en.target.classList.add('in');io2.unobserve(en.target);}
+   });
+  },{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+  targets.forEach(function(el,i){
+   if(el.classList.contains('rv'))return;
+   el.classList.add('ij-anim');
+   el.style.transitionDelay=Math.min((i%3)*60,120)+'ms';
+   io2.observe(el);
+  });
+  setTimeout(function(){
+   document.querySelectorAll('.ij-anim:not(.in)').forEach(function(el){
+    if(el.getBoundingClientRect().top<window.innerHeight)el.classList.add('in');
+   });
+  },2600);
+ }
+}catch(e){}
+window.__ijNavTest={scrollToId:scrollToId,headerH:headerH,setActive:setActive};
+})();
+</script>
 </body>
 </html>
