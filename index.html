@@ -242,6 +242,148 @@
 .card.mcqpassage .tag{background:linear-gradient(120deg,var(--teal),var(--violet))}
 .card.notepassage .tag{background:linear-gradient(120deg,var(--pink),var(--amber))}
 </style>
+<style id="wide-layout-writing-2026">
+/* ===== Wide desktop layout (owner: PC-te full screen) ===== */
+img{max-width:100%}
+@media(min-width:1025px){
+  .wrap{max-width:1560px;padding-left:clamp(1.5rem,3.2vw,3rem);padding-right:clamp(1.5rem,3.2vw,3rem)}
+  .section{padding:4.8rem 0}
+  .hero{padding:6rem 0 4.6rem}
+  .hero h1{font-size:clamp(3.2rem,4.4vw,4.7rem);max-width:17em}
+  .hero-desc{max-width:56rem;font-size:1.12rem}
+  .motive{max-width:62rem}
+  .motive p{font-size:1.12rem}
+  .stats{max-width:none}
+  .sec-head p{max-width:54em}
+  .skill-grid{gap:1.3rem}
+  .dash{gap:1.05rem}
+  .prog-grid,.mat-grid,.calc-grid,.tv-grid{gap:1.4rem}
+  .tv-card{max-width:none}
+  .faq{max-width:1040px}
+  .follow-panel{max-width:1120px}
+  .mat-content{max-width:840px}
+  .bd-table{min-width:0;width:100%}
+  .inq-grid{gap:clamp(2rem,4vw,4rem)}
+  .intro-card{gap:clamp(2.5rem,4vw,4.5rem)}
+}
+@media(min-width:1280px){
+  .folders{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:1440px){
+  .tests-grid{grid-template-columns:repeat(4,1fr);gap:1.25rem}
+  .skill-grid{gap:1.45rem}
+  .prog-grid,.mat-grid,.tv-grid{gap:1.55rem}
+}
+/* Writing Practice nav link: subnav always, main nav only when it truly fits */
+.nav-links .nav-link[href="#writing-practice"]{display:none}
+@media(min-width:1600px){.nav-links .nav-link[href="#writing-practice"]{display:inline-flex}}
+/* ===== Mobile re-check guards ===== */
+@media(max-width:720px){
+  .wrap{max-width:100%}
+  .sec-head p{max-width:none}
+  .tv-card{max-width:100%}
+  table{max-width:100%}
+}
+/* ===== Writing Practice section ===== */
+.wp-shell{position:relative;border-radius:28px;padding:clamp(1.1rem,2.6vw,2rem);background:linear-gradient(165deg,rgba(139,123,255,.16),rgba(13,19,40,.92) 42%,rgba(46,196,182,.10));border:1px solid rgba(139,123,255,.38);box-shadow:0 34px 80px -34px rgba(0,0,0,.85)}
+.wp-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.2rem}
+.wp-tab{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;text-align:left;padding:1rem 1.15rem;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);cursor:pointer;font:inherit;transition:border-color .2s,background .2s,box-shadow .2s}
+.wp-tab b{font-size:1.08rem;letter-spacing:-.01em}
+.wp-tab span{font-size:.84rem;color:var(--text-muted)}
+.wp-tab:hover,.wp-tab:focus-visible{border-color:rgba(255,183,3,.65);box-shadow:0 0 0 1px rgba(255,183,3,.35),0 14px 34px -16px rgba(255,183,3,.55);outline:none}
+.wp-tab.on{border-color:rgba(46,196,182,.8);background:linear-gradient(140deg,rgba(46,196,182,.20),rgba(139,123,255,.16));box-shadow:0 16px 38px -18px rgba(46,196,182,.7)}
+.wp-main{display:grid;grid-template-columns:350px minmax(0,1fr);gap:1.3rem;align-items:start}
+.wp-picker{border:1px solid var(--line);border-radius:20px;background:rgba(7,11,26,.45);padding:.95rem}
+.wp-search{width:100%;box-sizing:border-box;padding:.78rem .95rem;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font:inherit;font-size:1rem}
+.wp-search:focus{outline:none;border-color:rgba(46,196,182,.8);box-shadow:0 0 0 3px rgba(46,196,182,.22)}
+.wp-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.8rem 0}
+.wp-chip{padding:.45rem .75rem;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text-secondary);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;min-height:38px}
+.wp-chip:hover,.wp-chip:focus-visible{border-color:rgba(255,183,3,.7);color:#fff;outline:none}
+.wp-chip.on{background:linear-gradient(120deg,var(--violet),var(--teal));color:#fff;border-color:transparent}
+.wp-list{display:flex;flex-direction:column;gap:.5rem;max-height:640px;overflow-y:auto;padding-right:.25rem;scrollbar-width:thin}
+.wp-item{display:block;width:100%;box-sizing:border-box;text-align:left;padding:.8rem .9rem;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--text);cursor:pointer;font:inherit;transition:border-color .18s,background .18s}
+.wp-item b{display:flex;align-items:center;gap:.45rem;font-size:.86rem;line-height:1.35}
+.wp-item small{display:block;margin-top:.3rem;color:var(--text-muted);font-size:.8rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wp-item:hover,.wp-item:focus-visible{border-color:rgba(139,123,255,.75);outline:none}
+.wp-item.on{border-color:rgba(46,196,182,.85);background:linear-gradient(140deg,rgba(46,196,182,.16),rgba(139,123,255,.12))}
+.wp-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px rgba(255,183,3,.9)}
+.wp-empty{color:var(--text-muted);font-size:.9rem;padding:.6rem .2rem}
+.wp-stage{min-width:0}
+.wp-meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem}
+.wp-meta span{padding:.42rem .75rem;border-radius:999px;font-size:.79rem;font-weight:700;letter-spacing:.02em;background:rgba(139,123,255,.18);border:1px solid rgba(139,123,255,.45);color:#E6E1FF}
+.wp-meta span.wp-meta-src{background:rgba(46,196,182,.14);border-color:rgba(46,196,182,.45);color:#C9F5EF}
+.wp-meta span.wp-meta-warn{background:rgba(255,183,3,.14);border-color:rgba(255,183,3,.5);color:#FFE9B8}
+.wp-prompt{font-size:1.13rem;line-height:1.75;color:#fff;margin:0 0 .7rem}
+.wp-prompt:last-of-type{margin-bottom:1rem}
+.wp-figure{margin:0 0 1.1rem;background:#fff;border-radius:18px;padding:.8rem;box-shadow:0 22px 50px -24px rgba(0,0,0,.8)}
+.wp-figure img{display:block;width:100%;max-height:580px;object-fit:contain;cursor:zoom-in;border-radius:10px}
+.wp-figure figcaption{color:#33415C;font-size:.8rem;text-align:center;padding-top:.55rem;font-weight:600}
+.wp-table{overflow-x:auto;margin:0 0 1.1rem;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:.4rem .8rem}
+.wp-table table{border-collapse:collapse;width:100%;font-size:.92rem}
+.wp-table caption{text-align:left;font-weight:700;padding:.6rem 0;color:#fff}
+.wp-table th,.wp-table td{padding:.55rem .7rem;border-bottom:1px solid var(--line);text-align:left}
+.wp-bar{position:sticky;top:7.6rem;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.1rem;padding:.85rem 1rem;border-radius:18px;background:rgba(10,15,34,.92);backdrop-filter:blur(14px);border:1px solid rgba(139,123,255,.45);box-shadow:0 20px 44px -22px rgba(0,0,0,.9);margin-bottom:.9rem}
+.wp-timer{display:flex;align-items:center;gap:.6rem}
+.wp-clock{font:800 1.9rem/1 "Poppins",sans-serif;letter-spacing:.02em;color:#fff;font-variant-numeric:tabular-nums;min-width:5.2rem}
+.wp-clock.warn{color:var(--amber)}
+.wp-clock.up{color:var(--pink)}
+.wp-tbtn{padding:.62rem 1rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;min-height:44px}
+.wp-tbtn:hover,.wp-tbtn:focus-visible{border-color:rgba(46,196,182,.8);box-shadow:0 0 0 1px rgba(46,196,182,.4),0 10px 26px -14px rgba(46,196,182,.8);outline:none}
+.wp-tbtn.wp-go{background:linear-gradient(120deg,var(--violet),var(--teal));border-color:transparent}
+.wp-words{display:flex;align-items:baseline;gap:.45rem;margin-left:auto}
+.wp-words b{font:800 1.9rem/1 "Poppins",sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.wp-words span{color:var(--text-muted);font-size:.85rem;font-weight:600}
+.wp-words.reached b{color:var(--success);text-shadow:0 0 18px rgba(74,222,128,.65)}
+.wp-progress{flex:1 1 100%;height:8px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.wp-progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--teal),var(--success));transition:width .25s}
+.wp-counts{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;color:var(--text-muted);font-size:.83rem;font-weight:600}
+.wp-counts b{color:var(--text-secondary)}
+.wp-time-msg{flex:1 1 100%;display:none;color:#FFD3E0;font-weight:700;font-size:.92rem}
+.wp-time-msg.show{display:block}
+.wp-text{width:100%;box-sizing:border-box;min-height:330px;resize:vertical;padding:1.1rem 1.15rem;border-radius:18px;border:1px solid var(--line);background:rgba(7,11,26,.55);color:var(--text);font:inherit;font-size:1.05rem;line-height:1.85}
+.wp-text:focus{outline:none;border-color:rgba(46,196,182,.85);box-shadow:0 0 0 3px rgba(46,196,182,.22)}
+.wp-actions{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin-top:.9rem}
+.wp-act{display:inline-flex;align-items:center;gap:.5rem;padding:.78rem 1.1rem;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;text-decoration:none;min-height:48px;box-sizing:border-box}
+.wp-act:hover,.wp-act:focus-visible{border-color:rgba(255,183,3,.75);box-shadow:0 0 0 1px rgba(255,183,3,.4),0 12px 30px -16px rgba(255,183,3,.75);outline:none}
+.wp-act .ic{width:19px;height:19px}
+.wp-act.wp-wa{background:linear-gradient(120deg,#1FA855,#2EC4B6);border-color:transparent}
+.wp-saved{margin-left:auto;color:var(--text-muted);font-size:.83rem;font-weight:600}
+.wp-zoom{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(3,5,14,.94);padding:1.2rem;cursor:zoom-out}
+.wp-zoom.open{display:flex}
+.wp-zoom img{max-width:100%;max-height:92vh;object-fit:contain;background:#fff;border-radius:14px;padding:.6rem;box-sizing:border-box}
+@media(max-width:1024px){
+  .wp-main{grid-template-columns:300px minmax(0,1fr)}
+}
+@media(max-width:860px){
+  .wp-main{grid-template-columns:1fr}
+  .wp-list{max-height:248px}
+  .wp-bar{top:7.1rem}
+}
+@media(max-width:720px){
+  .wp-shell{padding:1rem;border-radius:22px}
+  .wp-tabs{gap:.6rem}
+  .wp-tab{padding:.85rem .9rem;min-height:64px}
+  .wp-tab b{font-size:1rem}
+  .wp-tab span{font-size:.78rem}
+  .wp-prompt{font-size:1.05rem;line-height:1.72}
+  .wp-figure{padding:.5rem;border-radius:14px}
+  .wp-figure img{max-height:420px}
+  .wp-bar{top:6.9rem;padding:.75rem .85rem;gap:.6rem .8rem}
+  .wp-clock{font-size:1.55rem;min-width:4.4rem}
+  .wp-words b{font-size:1.55rem}
+  .wp-text{min-height:260px;font-size:1rem;padding:1rem}
+  .wp-actions{display:grid;grid-template-columns:1fr 1fr}
+  .wp-act{justify-content:center;padding:.78rem .6rem}
+  .wp-saved{grid-column:1/-1;margin-left:0;text-align:center}
+  .wp-search{font-size:16px}
+}
+@media(max-width:380px){
+  .wp-tabs{grid-template-columns:1fr}
+  .wp-actions{grid-template-columns:1fr}
+  .wp-clock{font-size:1.4rem}
+}
+@media(prefers-reduced-motion:reduce){.wp-progress i{transition:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -274,6 +416,7 @@
     <a href="#programs" class="nav-link">Courses</a>
     <a href="#routine-home" class="nav-link" onclick="openRoutine();return false">Routine</a>
     <a href="#study-materials" class="nav-link">Materials</a>
+    <a href="#writing-practice" class="nav-link">Writing Practice</a>
     <a href="#band-calculators" class="nav-link">Calculators</a>
     <a href="#band-descriptors" class="nav-link">Band Descriptors</a>
     <a href="#top-videos" class="nav-link">Top Videos</a>
@@ -284,7 +427,7 @@
    <a href="https://wa.me/8801987159563?text=Assalamu%20Alaikum%20Ashraful%20Islam%20Bhaiya,%20I%20am%20practicing%20from%20the%20IELTS%20Journal%20Hub!" target="_blank" rel="noopener noreferrer" class="btn-primary"><svg class="ic"><use href="#i-chat"/></svg><span>WhatsApp support</span></a>
   </nav>
  </div>
- <div class="subnav" aria-label="Sections"><div class="wrap"><a href="#introduction">About</a><a href="#practice-library">Tests</a><a href="#practice-library" class="rp-link" onclick="goSkill('reading-practice')">Reading Practice</a><a href="#practice-library" onclick="goSkill('passage-drills')">Passage Drills</a><a href="#programs">Courses</a><a href="#routine-home" onclick="openRoutine();return false">Routine</a><a href="#study-materials">Materials</a><a href="#band-calculators">Calculators</a><a href="#band-descriptors">Band Descriptors</a><a href="#top-videos">Top Videos</a><a href="#youtube-videos">YouTube</a><a href="#follow">Community</a><a href="#faq">FAQ</a><a href="#enroll">Inquiry</a></div></div>
+ <div class="subnav" aria-label="Sections"><div class="wrap"><a href="#introduction">About</a><a href="#practice-library">Tests</a><a href="#practice-library" class="rp-link" onclick="goSkill('reading-practice')">Reading Practice</a><a href="#practice-library" onclick="goSkill('passage-drills')">Passage Drills</a><a href="#programs">Courses</a><a href="#routine-home" onclick="openRoutine();return false">Routine</a><a href="#study-materials">Materials</a><a href="#writing-practice">Writing Practice</a><a href="#band-calculators">Calculators</a><a href="#band-descriptors">Band Descriptors</a><a href="#top-videos">Top Videos</a><a href="#youtube-videos">YouTube</a><a href="#follow">Community</a><a href="#faq">FAQ</a><a href="#enroll">Inquiry</a></div></div>
 </header>
 
 <main>
@@ -515,6 +658,52 @@
   <button type="button" class="mat-top" id="matTop" aria-label="Back to top of material">&uarr;</button>
  </div>
 </div>
+
+
+<section class="section" id="writing-practice">
+ <div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Writing Practice</span><h2>Recent Writing Questions — timed practice</h2><p>তোমার Study Materials থেকেই নেওয়া recent প্রশ্ন: <b>24টি Task 1</b> chart/diagram/map প্রশ্ন (ছবিসহ) আর <b>74টি Task 2</b> essay প্রশ্ন। প্রশ্ন বেছে নাও, timer চালু করে লেখো — word count live দেখাবে, draft auto-save থাকবে।</p></div></div>
+  <div class="wp-shell">
+   <div class="wp-tabs" role="tablist" aria-label="Writing task">
+    <button type="button" class="wp-tab on" id="wpTab1" role="tab" aria-selected="true"><b>Task 1 · Chart / Diagram / Map</b><span>24 recent questions · 20 minutes · at least 150 words</span></button>
+    <button type="button" class="wp-tab" id="wpTab2" role="tab" aria-selected="false"><b>Task 2 · Essay</b><span>74 recent questions · 40 minutes · at least 250 words</span></button>
+   </div>
+   <div class="wp-main">
+    <div class="wp-picker">
+     <input type="search" class="wp-search" id="wpSearch" placeholder="Search topic or type…" aria-label="Search writing questions">
+     <div class="wp-chips" id="wpChips" aria-label="Filter questions"></div>
+     <div class="wp-list" id="wpList" aria-label="Writing questions"></div>
+    </div>
+    <div class="wp-stage">
+     <div class="wp-meta" id="wpMeta"></div>
+     <div id="wpPrompt"></div>
+     <figure class="wp-figure" id="wpFigure" hidden><img id="wpImg" alt="Task 1 chart"><figcaption>Tap the chart to enlarge</figcaption></figure>
+     <div class="wp-table" id="wpTable" hidden></div>
+     <div class="wp-bar">
+      <div class="wp-timer">
+       <span class="wp-clock" id="wpClock" aria-label="Time remaining">20:00</span>
+       <button type="button" class="wp-tbtn wp-go" id="wpTimerBtn">Start timer</button>
+       <button type="button" class="wp-tbtn" id="wpTimerReset">Reset</button>
+      </div>
+      <div class="wp-words" id="wpWordsWrap"><b id="wpWords">0</b><span id="wpTarget">/ 150+ words</span></div>
+      <div class="wp-progress" aria-hidden="true"><i id="wpProgress"></i></div>
+      <div class="wp-counts"><span>Sentences <b id="wpSent">0</b></span><span>Paragraphs <b id="wpPara">0</b></span><span>Characters <b id="wpChars">0</b></span><span id="wpUsed">Time used 0:00</span></div>
+      <div class="wp-time-msg" id="wpTimeMsg" role="alert">⏰ Time up! Exam-e ekhanei theme jete hoto — ekhon lekha ta check kore nao.</div>
+     </div>
+     <textarea class="wp-text" id="wpText" placeholder="Ekhane lekha shuru koro… (Write your answer here)" aria-label="Write your answer"></textarea>
+     <div class="wp-actions">
+      <button type="button" class="wp-act" id="wpCopy"><svg class="ic"><use href="#i-book"/></svg>Copy my writing</button>
+      <button type="button" class="wp-act" id="wpClear">Clear draft</button>
+      <a class="wp-act wp-wa" id="wpWhats" href="https://wa.me/8801987159563" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#i-chat"/></svg>Send for evaluation</a>
+      <a class="wp-act" href="#band-descriptors">Band descriptors</a>
+      <span class="wp-saved" id="wpSaved" aria-live="polite"></span>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="wp-zoom" id="wpZoom" role="dialog" aria-label="Enlarged chart"><img id="wpZoomImg" alt="Task 1 chart enlarged"></div>
+</section>
 
 <section class="section" id="band-calculators">
  <div class="wrap">
@@ -1931,6 +2120,191 @@ if(bdToggle&&bdCollapse){
       else runSearch();
     }
   });
+})();
+</script>
+<script id="writingPracticeData" type="application/json">{"task1":[{"id":"wp-t1-01","task":1,"set":1,"type":"Pie & Bar Chart","label":"Set 1 · Pie & Bar Chart","prompt":["The pie and bar charts below show the percentage of water consumption and use in Australia in 2004."],"img":"img-recent-writing-questions-01.webp","table":null,"source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-02","task":1,"set":2,"type":"Pie Chart & Table","label":"Set 2 · Pie Chart & Table","prompt":["The pie chart gives information about the country of birth of people living in Australia and the table shows where people born in these countries live."],"img":"img-recent-writing-questions-02.webp","table":"<div class=\"mat-table-wrap\"><table>\n<caption>Where people live in Australia</caption>\n<thead><tr><th scope=\"col\">Country</th><th scope=\"col\">Cities</th><th scope=\"col\">Rural area</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">UK</th><td>89%</td><td>11%</td></tr>\n<tr><th scope=\"row\">Australia</th><td>83%</td><td>17%</td></tr>\n<tr><th scope=\"row\">China</th><td>99%</td><td>1%</td></tr>\n<tr><th scope=\"row\">New Zealand</th><td>80%</td><td>20%</td></tr>\n<tr><th scope=\"row\">Netherlands</th><td>90%</td><td>10%</td></tr>\n</tbody>\n</table></div>","source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-04","task":1,"set":4,"type":"Diagram","label":"Set 4 · Diagram","prompt":["The diagram below shows a fire exit plan in a college accommodation."],"img":"img-recent-writing-questions-04.webp","table":null,"source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-05","task":1,"set":5,"type":"Line Graph","label":"Set 5 · Line Graph","prompt":["The graph below gives information about the price of bananas in four countries between 1994 and 2004."],"img":"img-recent-writing-questions-05.webp","table":null,"source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-06","task":1,"set":6,"type":"Bar Chart","label":"Set 6 · Bar Chart","prompt":["The bar chart shows changes in the percentage of households with cars in one European country between 1971 and 2001."],"img":"img-recent-writing-questions-06.webp","table":null,"source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-07","task":1,"set":7,"type":"Table","label":"Set 7 · Table","prompt":["The table below shows the salaries of secondary/high school teachers in 2009."],"img":"img-recent-writing-questions-07.webp","table":"<div class=\"mat-table-wrap\"><table>\n<caption>Salaries of secondary/high school teachers, 2009</caption>\n<thead><tr><th scope=\"col\">Country</th><th scope=\"col\">Starting salary per year (US $)</th><th scope=\"col\">Salary after 15 years (US $)</th><th scope=\"col\">Maximum salary (US $)</th><th scope=\"col\">Years taken to reach top salary</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">Australia</th><td>34,600</td><td>48,000</td><td>48,000</td><td>9</td></tr>\n<tr><th scope=\"row\">Denmark</th><td>47,000</td><td>54,000</td><td>54,000</td><td>8</td></tr>\n<tr><th scope=\"row\">Luxembourg</th><td>80,000</td><td>112,000</td><td>139,000</td><td>30</td></tr>\n<tr><th scope=\"row\">Korea</th><td>30,500</td><td>52,600</td><td>84,500</td><td>37</td></tr>\n<tr><th scope=\"row\">Japan</th><td>28,000</td><td>49,000</td><td>62,400</td><td>34</td></tr>\n</tbody>\n</table></div>","source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-08","task":1,"set":8,"type":"Pie Charts","label":"Set 8 · Pie Charts","prompt":["The pie charts below show the percentage of students at one adult education center taking various courses offered in 1985 and this year."],"img":"img-recent-writing-questions-08.webp","table":null,"source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-09","task":1,"set":9,"type":"Table","label":"Set 9 · Table","prompt":["The table shows the percentages of people working in various sectors according to age in the UK in 2008.","Percentage of Young People Employed in Different Sectors (2005 and 2010)"],"img":"img-recent-writing-questions-09.webp","table":"<div class=\"mat-table-wrap\"><table>\n<caption>Percentage of young people employed in different sectors (2005 and 2010)</caption>\n<thead><tr><th scope=\"col\">Sector</th><th scope=\"col\">2005</th><th scope=\"col\">2010</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">Agriculture</th><td>5%</td><td>8%</td></tr>\n<tr><th scope=\"row\">Business</th><td>7%</td><td>10%</td></tr>\n<tr><th scope=\"row\">Manufacturing</th><td>21%</td><td>14%</td></tr>\n<tr><th scope=\"row\">Shops, restaurants and hotels</th><td>20%</td><td>32%</td></tr>\n<tr><th scope=\"row\">Social services</th><td>34%</td><td>22%</td></tr>\n<tr><th scope=\"row\">Transport</th><td>5%</td><td>4%</td></tr>\n<tr><th scope=\"row\">Other</th><td>8%</td><td>10%</td></tr>\n</tbody>\n</table></div>","source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-10","task":1,"set":10,"type":"Bar Charts","label":"Set 10 · Bar Charts","prompt":["The charts below show the figure for work hours per week in the industrial sector in four European countries in 2002."],"img":"img-recent-writing-questions-10.webp","table":null,"source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-11","task":1,"set":11,"type":"Line Graph","label":"Set 11 · Line Graph","prompt":["The chart below gives information about car ownership in the UK from 1975 to 2005."],"img":"img-recent-writing-questions-11.webp","table":null,"source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-12","task":1,"set":12,"type":"Table","label":"Set 12 · Table","prompt":["The table below shows the amount of wasted production in six different countries over a twenty year period."],"img":"img-recent-writing-questions-12.webp","table":"<div class=\"mat-table-wrap\"><table>\n<caption>Amount of wasted production</caption>\n<thead><tr><th scope=\"col\">Country</th><th scope=\"col\">1980</th><th scope=\"col\">1990</th><th scope=\"col\">2000</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">Ireland</th><td>0.6</td><td>*</td><td>5</td></tr>\n<tr><th scope=\"row\">Japan</th><td>28</td><td>32</td><td>53</td></tr>\n<tr><th scope=\"row\">Korea</th><td>*</td><td>31</td><td>19</td></tr>\n<tr><th scope=\"row\">Poland</th><td>4</td><td>5</td><td>6.6</td></tr>\n<tr><th scope=\"row\">Portugal</th><td>2</td><td>3</td><td>5</td></tr>\n<tr><th scope=\"row\">US</th><td>131</td><td>151</td><td>192</td></tr>\n</tbody>\n</table></div>","source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-13","task":1,"set":13,"type":"Process Diagram","label":"Set 13 · Process Diagram","prompt":["The diagram below shows the process of growing and preparing pineapples and pineapple products."],"img":"img-recent-writing-questions-13.webp","table":null,"source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-14","task":1,"set":14,"type":"Line Graph","label":"Set 14 · Line Graph","prompt":["The chart below gives information about European people of different age groups who went to the gym once a month or more between 1990 and 2010."],"img":"img-recent-writing-questions-14.webp","table":null,"source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-15","task":1,"set":15,"type":"Bar Charts","label":"Set 15 · Bar Charts","prompt":["The bar charts showing the average age of men and of women in Denmark, France, Germany, Italy, the Netherlands, Sweden and the UK in 2004 and 2008."],"img":"img-recent-writing-questions-15.webp","table":null,"source":"Recent Writing Questions — November 2026","unverified":true},{"id":"wp-t1-16","task":1,"set":16,"type":"Pie Charts","label":"Set 16 · Pie Charts","prompt":["The given charts describe responses of undergraduate and postgraduate students to a questionnaire about a university library."],"img":"img-recent-writing-questions-16.webp","table":null,"source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-17","task":1,"set":17,"type":"Bar Chart","label":"Set 17 · Bar Chart","prompt":["The bar shows the purpose of trips made by men and women in a certain European country in 2007."],"img":"img-recent-writing-questions-17.webp","table":null,"source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-18","task":1,"set":18,"type":"Bar Chart","label":"Set 18 · Bar Chart","prompt":["The bar chart shows the expectation to change of European young people in the next 20 years in 5 different areas."],"img":"img-recent-writing-questions-18.webp","table":null,"source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-19","task":1,"set":19,"type":"Bar Chart","label":"Set 19 · Bar Chart","prompt":["The bar chart shows the number of homes, each worth 5 million US dollars or more, sold in eight cities."],"img":"img-recent-writing-questions-19.webp","table":null,"source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-20","task":1,"set":20,"type":"Bar Chart","label":"Set 20 · Bar Chart","prompt":["The charts below give information about the world’s top three producers of four different dairy products (milk, cheese, butter, milk powder) in 2012."],"img":"img-recent-writing-questions-20.webp","table":null,"source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-21","task":1,"set":21,"type":"Tables","label":"Set 21 · Tables","prompt":["The tables below show results of a survey of urban residents’ opinions related to various aspects of life in 1980 and 2010."],"img":"img-recent-writing-questions-21.webp","table":"<div class=\"mat-table-wrap\"><table>\n<caption>Urban residents’ opinions, 1980</caption>\n<thead><tr><th scope=\"col\"></th><th scope=\"col\">Good</th><th scope=\"col\">Neither good or bad</th><th scope=\"col\">Bad</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">Education</th><td>82</td><td>17</td><td>6</td></tr>\n<tr><th scope=\"row\">Shops</th><td>75</td><td>11</td><td>14</td></tr>\n<tr><th scope=\"row\">Environment</th><td>72</td><td>20</td><td>8</td></tr>\n<tr><th scope=\"row\">Healthcare</th><td>64</td><td>24</td><td>12</td></tr>\n<tr><th scope=\"row\">Transport system</th><td>54</td><td>31</td><td>14</td></tr>\n<tr><th scope=\"row\">Accommodation</th><td>56</td><td>34</td><td>10</td></tr>\n</tbody>\n</table></div>","source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-22","task":1,"set":22,"type":"Stacked Bar Chart","label":"Set 22 · Stacked Bar Chart","prompt":["The chart below shows the percentage of a drug company’s total sales, by region, from 2002 to 2006."],"img":"img-recent-writing-questions-22.webp","table":null,"source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-23","task":1,"set":23,"type":"Line Graph","label":"Set 23 · Line Graph","prompt":["The chart below shows Japan’s population by age groups starting in 1960 and including a forecast to 2040."],"img":"img-recent-writing-questions-23.webp","table":null,"source":"Recent Writing Questions — November 2026","unverified":false},{"id":"wp-t1-24","task":1,"set":24,"type":"Line Graphs","label":"Set 24 · Line Graphs","prompt":["The line graphs showing the number of train passengers from 2000 to 2009 (in millions) and the percentage of trains running on time compared with the target."],"img":"img-recent-writing-questions-24.webp","table":null,"source":"Recent Writing Questions — November 2026","unverified":true},{"id":"wp-t1-25","task":1,"set":25,"type":"Maps","label":"Set 25 · Maps","prompt":["The maps below show a plan of a city in 1950 and at the present."],"img":"img-recent-writing-questions-25.webp","table":null,"source":"Recent Writing Questions — November 2026","unverified":false}],"task2":[{"id":"wp-t2s-01","task":2,"set":1,"type":"Agree / Disagree","label":"Set 1 · Agree / Disagree","prompt":["Some people think that governments should focus only on their own citizens rather than helping people in other countries.","To what extent do you agree or disagree?"],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-02","task":2,"set":2,"type":"Causes & Solutions","label":"Set 2 · Causes & Solutions","prompt":["Many museums and historical sites are visited by tourists, but not locals.","Why does it happen? What can be done to solve it?"],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-03","task":2,"set":3,"type":"Agree / Disagree","label":"Set 3 · Agree / Disagree","prompt":["Some people say a good diet and regular exercise are not necessary for a long and healthy life.","To what extent do you agree or disagree?"],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-04","task":2,"set":4,"type":"Discuss Both Views","label":"Set 4 · Discuss Both Views","prompt":["Films and computer games containing violence are popular. Some people say they have negative effects on society and should be banned. Discuss both views and give your own opinion."],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-05","task":2,"set":5,"type":"Agree / Disagree","label":"Set 5 · Agree / Disagree","prompt":["Individuals can do nothing to improve the environment; only governments and large companies can make a difference.","To what extent do you agree or disagree?"],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-06","task":2,"set":6,"type":"Agree / Disagree","label":"Set 6 · Agree / Disagree","prompt":["Some people think news has no connection to people’s lives. Therefore, it is a waste of time to read the newspaper and watch television news programs.","To what extent do you agree or disagree?"],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-07","task":2,"set":7,"type":"Two-Part Question","label":"Set 7 · Two-Part Question","prompt":["Competitiveness is a positive quality for people in most societies.","How does competitiveness affect individuals? Is it a positive or negative trend?"],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-08","task":2,"set":8,"type":"Agree / Disagree","label":"Set 8 · Agree / Disagree","prompt":["Some people say that to prevent illness and disease, governments should focus more on reducing environmental pollution and housing problem.","To what extent do you agree or disagree?"],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-09","task":2,"set":9,"type":"Agree / Disagree","label":"Set 9 · Agree / Disagree","prompt":["Full-time students should spend a lot of time on studies, but they should be involved in other activities too.","To what extent do you agree or disagree?"],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-10","task":2,"set":10,"type":"Discuss Both Views","label":"Set 10 · Discuss Both Views","prompt":["International sporting events may create various problems for host countries. Some people believe that hosting these events brings more disadvantages than benefits, while others argue that they have a positive impact on the country.","Discuss both views and give your own opinion."],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-11","task":2,"set":11,"type":"Positive / Negative","label":"Set 11 · Positive / Negative","prompt":["With growing populations in cities, more and more people are living in homes with little or no outdoor space.","Do you think this is a positive or negative development?"],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-12","task":2,"set":12,"type":"Causes & Solutions","label":"Set 12 · Causes & Solutions","prompt":["Nowadays, more and more older people who need employment have to compete with younger people for the same jobs.","What are the causes of this problem? What solutions can be suggested?"],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-13","task":2,"set":13,"type":"Discuss Both Views","label":"Set 13 · Discuss Both Views","prompt":["Some people believe that smaller class sizes are more beneficial for language learning, while others argue that class size does not matter when learning a language.","Discuss both views and give your own opinion."],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-14","task":2,"set":14,"type":"Positive / Negative","label":"Set 14 · Positive / Negative","prompt":["Nowadays, more tasks at home and at work are being performed by robots.","Is this a positive or negative development?"],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-15","task":2,"set":15,"type":"Positive / Negative","label":"Set 15 · Positive / Negative","prompt":["Nowadays, sport is a big business, with high earnings for professional athletes and a large number of companies involved financially and in other ways.","Is this a positive or negative development?"],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-16","task":2,"set":16,"type":"Agree / Disagree","label":"Set 16 · Agree / Disagree","prompt":["The best way to solve environmental problems is to increase the cost of fuel for cars and other vehicles.","To what extent do you agree or disagree?"],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-17","task":2,"set":17,"type":"Agree / Disagree","label":"Set 17 · Agree / Disagree","prompt":["Some people think that instead of preventing climate change, we need to find a way to live with it.","To what extent do you agree or disagree?"],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-18","task":2,"set":18,"type":"Advantages & Disadvantages","label":"Set 18 · Advantages & Disadvantages","prompt":["Some school leavers choose to work or travel for a period of time instead of going directly to university.","What are the advantages and disadvantages of this trend?"],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-19","task":2,"set":19,"type":"Agree / Disagree","label":"Set 19 · Agree / Disagree","prompt":["People living in the 21st century have a better quality of life than the previous centuries.","To what extent do you agree or disagree?"],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-20","task":2,"set":20,"type":"Outweigh Question","label":"Set 20 · Outweigh Question","prompt":["Today, it is increasingly common for city planners to locate offices, shops, schools and homes in widely separated areas.","Do disadvantages of this development outweigh the advantages?"],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-21","task":2,"set":21,"type":"Causes & Solutions","label":"Set 21 · Causes & Solutions","prompt":["Many students find it harder to study when they are at university or college than when they were at school.","Why is this? What can be done to solve the problem?"],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-22","task":2,"set":22,"type":"Discuss Both Views","label":"Set 22 · Discuss Both Views","prompt":["Some people believe that women should play an equal role as men in a country’s police force or military force, while others think women are not suitable for these kinds of jobs. Discuss both views and give your opinion."],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-23","task":2,"set":23,"type":"Positive / Negative","label":"Set 23 · Positive / Negative","prompt":["In their advertising, businesses nowadays usually emphasize that their products are new in some way.","Do you think it is a positive or negative development?"],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2s-24","task":2,"set":24,"type":"Positive / Negative","label":"Set 24 · Positive / Negative","prompt":["In many parts of the world, children are given more freedom today than in the past.","Is this a positive or negative development?"],"img":null,"table":null,"source":"Recent Writing Questions — November 2026"},{"id":"wp-t2-01","task":2,"set":null,"type":"Agree / Disagree","label":"Agree / Disagree · 28 Nov 2026 · Education","meta":"28 Nov 2026 · Education","prompt":["Full-time university students already spend much of their time studying. Some argue they should also take part in other activities. To what extent do you agree or disagree?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-02","task":2,"set":null,"type":"Agree / Disagree","label":"Agree / Disagree · 26 Nov 2026 · Environment · Cities","meta":"26 Nov 2026 · Environment · Cities","prompt":["Some people say that, in towns and cities, planting trees in open spaces matters more than building extra housing. To what extent do you agree or disagree?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-03","task":2,"set":null,"type":"Agree / Disagree","label":"Agree / Disagree · 25 Nov 2026 · Business","meta":"25 Nov 2026 · Business","prompt":["Companies should accept responsibilities towards society, not just aim to make money. To what extent do you agree or disagree?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-04","task":2,"set":null,"type":"Agree / Disagree","label":"Agree / Disagree · 22 Nov 2026 · Technology","meta":"22 Nov 2026 · Technology","prompt":["Games and other entertainment on portable electronic devices harm both individuals and the wider society. To what extent do you agree or disagree?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-05","task":2,"set":null,"type":"Agree / Disagree","label":"Agree / Disagree · 20 Nov 2026 · Education · Technology","meta":"20 Nov 2026 · Education · Technology","prompt":["By 2050, the traditional set-up of a teacher in front of a class of students will no longer exist. To what extent do you agree or disagree?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-06","task":2,"set":null,"type":"Agree / Disagree","label":"Agree / Disagree · 19 Nov 2026 · Advertising ↻ দুইবার এসেছে: 26 Oct ও 19 Nov","meta":"19 Nov 2026 · Advertising ↻ দুইবার এসেছে: 26 Oct ও 19 Nov","prompt":["Many people find adverts funny or irritating but say they are not influenced by them when they shop. To what extent do you agree or disagree?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-07","task":2,"set":null,"type":"Agree / Disagree","label":"Agree / Disagree · 17 Nov 2026 · Work · Family","meta":"17 Nov 2026 · Work · Family","prompt":["Every father should have the right to take time off work when a baby is born. To what extent do you agree or disagree?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-08","task":2,"set":null,"type":"Agree / Disagree","label":"Agree / Disagree · 13 Nov 2026 · Science · Government","meta":"13 Nov 2026 · Science · Government","prompt":["It is hard to justify spending public money on space exploration technology when it could be used in more useful ways. To what extent do you agree or disagree?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-09","task":2,"set":null,"type":"Agree / Disagree","label":"Agree / Disagree · 9 Nov 2026 · Tax · Government","meta":"9 Nov 2026 · Tax · Government","prompt":["Some people argue that they should keep everything they earn and not be required to pay tax to the state. To what extent do you agree or disagree?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-10","task":2,"set":null,"type":"Agree / Disagree","label":"Agree / Disagree · 2 Nov 2026 · Wildlife","meta":"2 Nov 2026 · Wildlife","prompt":["Species dying out is a natural process, so there is no reason for people to try to prevent it. To what extent do you agree or disagree?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-11","task":2,"set":null,"type":"Problem & Solution","label":"Problem & Solution · 7 Nov 2026 · Food waste","meta":"7 Nov 2026 · Food waste","prompt":["Huge amounts of food are thrown away around the world every day. Why do you think this happens, and how can the problem be solved?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-12","task":2,"set":null,"type":"Problem & Solution","label":"Problem & Solution · 3 Nov 2026 · Tourism · Culture","meta":"3 Nov 2026 · Tourism · Culture","prompt":["Museums and historical sites mostly attract tourists rather than local residents. Why is this the case? What could be done to bring in more local visitors?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-13","task":2,"set":null,"type":"Problem & Solution","label":"Problem & Solution · 21 Oct 2026 · Transport","meta":"21 Oct 2026 · Transport","prompt":["People are cycling less as a way of getting around. Why is this, and what can be done to encourage more cycling?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-14","task":2,"set":null,"type":"Problem & Solution","label":"Problem & Solution · 11 Oct 2026 · Education","meta":"11 Oct 2026 · Education","prompt":["Many students find studying at university or college harder than studying at school. Why is this, and what can be done about it?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-15","task":2,"set":null,"type":"Problem & Solution","label":"Problem & Solution · 5 Oct 2026 · Crime","meta":"5 Oct 2026 · Crime","prompt":["Many offenders go on to commit more crimes after serving their first punishment. Why is this happening, and what measures can be taken to tackle it?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-16","task":2,"set":null,"type":"Problem & Solution","label":"Problem & Solution · 19 Sep 2026 · Environment","meta":"19 Sep 2026 · Environment","prompt":["Natural resources such as oil, forests and fresh water are being used up at an alarming rate. What problems does this cause, and how can they be solved?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-17","task":2,"set":null,"type":"Problem & Solution","label":"Problem & Solution · 31 Aug 2026 · Society · Age","meta":"31 Aug 2026 · Society · Age","prompt":["In many places, younger and older people have less contact than they used to. What are the reasons, and how can the situation be improved?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-18","task":2,"set":null,"type":"Problem & Solution","label":"Problem & Solution · 26 Aug 2026 · Work · Ageing","meta":"26 Aug 2026 · Work · Ageing","prompt":["More and more older people who need work are competing with young people for the same jobs. What problems does this cause, and what are the solutions?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-19","task":2,"set":null,"type":"Problem & Solution","label":"Problem & Solution · 23 Aug 2026 · Employment","meta":"23 Aug 2026 · Employment","prompt":["Many young people leave school but cannot find jobs. What problems does youth unemployment cause for individuals and society, and what measures could reduce it?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-20","task":2,"set":null,"type":"Problem & Solution","label":"Problem & Solution · 19 Jul 2026 · Health","meta":"19 Jul 2026 · Health","prompt":["Obesity and unhealthy eating habits are increasing in many countries. What are the reasons, and what is the most effective way to prevent it?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-21","task":2,"set":null,"type":"Double Question","label":"Double Question · 21 Nov 2026 · Transport","meta":"21 Nov 2026 · Transport","prompt":["In some cities people are choosing cars over bicycles, while in others bicycles are replacing cars. Why is this? Which development do you think is better?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-22","task":2,"set":null,"type":"Double Question","label":"Double Question · 16 Nov 2026 · Government · Economy","meta":"16 Nov 2026 · Government · Economy","prompt":["Economic progress is one way to measure a country's success, but some believe other factors matter too. What are these other factors? Is any one of them more important than the rest?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-23","task":2,"set":null,"type":"Double Question","label":"Double Question · 24 Oct 2026 · Higher education","meta":"24 Oct 2026 · Higher education","prompt":["Competition for university places is becoming stronger. Why are universities becoming more competitive? Is this a positive or negative development?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-24","task":2,"set":null,"type":"Double Question","label":"Double Question · 23 Oct 2026 · Crime · Youth","meta":"23 Oct 2026 · Crime · Youth","prompt":["In many parts of the world, children and teenagers are committing more crimes. Why is this happening? How should young offenders be punished?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-25","task":2,"set":null,"type":"Double Question","label":"Double Question · 10 Oct 2026 · Success","meta":"10 Oct 2026 · Success","prompt":["Competitiveness is seen as a positive quality in most societies. How does it affect individuals? Is it a positive or negative quality?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-26","task":2,"set":null,"type":"Double Question","label":"Double Question · 4 Oct 2026 · Globalisation · Travel","meta":"4 Oct 2026 · Globalisation · Travel","prompt":["People once travelled abroad to see differences from home, but scenery now looks similar everywhere. What causes this? Do the advantages of the similarity outweigh the disadvantages?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-27","task":2,"set":null,"type":"Double Question","label":"Double Question · 3 Oct 2026 · Family · Gender","meta":"3 Oct 2026 · Family · Gender","prompt":["More fathers now stay at home with the children while mothers go out to work. What might be the reasons? Is this a positive or negative development?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-28","task":2,"set":null,"type":"Double Question","label":"Double Question · 2 Oct 2026 · Success ↻ বারবার এসেছে: 21 Jul, 29 Sep, 2 Oct","meta":"2 Oct 2026 · Success ↻ বারবার এসেছে: 21 Jul, 29 Sep, 2 Oct","prompt":["Ambition is seen as a positive quality in society today. How important is it for people who want to succeed? Is it a positive or negative characteristic?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-29","task":2,"set":null,"type":"Double Question","label":"Double Question · 1 Oct 2026 · Family","meta":"1 Oct 2026 · Family","prompt":["People in many countries spend more and more time away from their families. Why is this happening? What effects does it have on them and on their families?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-30","task":2,"set":null,"type":"Double Question","label":"Double Question · 29 Aug 2026 · Health · Internet","meta":"29 Aug 2026 · Health · Internet","prompt":["Many people now look for medical advice online instead of seeing a doctor. Why is this? Is it a positive or negative development?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-31","task":2,"set":null,"type":"Advantages & Disadvantages","label":"Advantages & Disadvantages · 15 Nov 2026 · Community · Youth","meta":"15 Nov 2026 · Community · Youth","prompt":["It has been suggested that all young adults should do a period of unpaid work helping their community. Would this bring more benefits or more drawbacks for the young people?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-32","task":2,"set":null,"type":"Advantages & Disadvantages","label":"Advantages & Disadvantages · 10 Nov 2026 · Privacy · Internet","meta":"10 Nov 2026 · Privacy · Internet","prompt":["Large internet companies and organisations hold the personal information of many people. Do the advantages of this outweigh the disadvantages?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-33","task":2,"set":null,"type":"Advantages & Disadvantages","label":"Advantages & Disadvantages · 28 Oct 2026 · Globalisation ↻ আগে 21 Aug-এও এসেছে","meta":"28 Oct 2026 · Globalisation ↻ আগে 21 Aug-এও এসেছে","prompt":["Differences between countries are becoming less obvious as people everywhere share similar fashions, brands, media and eating habits. Do the advantages of this trend outweigh the disadvantages?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-34","task":2,"set":null,"type":"Advantages & Disadvantages","label":"Advantages & Disadvantages · 19 Oct 2026 · Transport","meta":"19 Oct 2026 · Transport","prompt":["Some cities hold vehicle-free days when cars, lorries and motorbikes are banned from the centre and people are urged to use public transport. Do the advantages outweigh the disadvantages?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-35","task":2,"set":null,"type":"Advantages & Disadvantages","label":"Advantages & Disadvantages · 26 Sep 2026 · Higher education","meta":"26 Sep 2026 · Higher education","prompt":["More students are choosing to study at universities abroad. Do the benefits of studying abroad outweigh the drawbacks?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-36","task":2,"set":null,"type":"Advantages & Disadvantages","label":"Advantages & Disadvantages · 12 Sep 2026 · Food · Trade","meta":"12 Sep 2026 · Food · Trade","prompt":["In some countries people can buy food that has been transported from all over the world. Do the advantages outweigh the disadvantages?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-37","task":2,"set":null,"type":"Advantages & Disadvantages","label":"Advantages & Disadvantages · 5 Aug 2026 · Education · Money","meta":"5 Aug 2026 · Education · Money","prompt":["In some countries students pay their own university fees, while in others the government pays. Do the advantages of government payment outweigh the disadvantages?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-38","task":2,"set":null,"type":"Advantages & Disadvantages","label":"Advantages & Disadvantages · 28 Jul 2026 · Youth","meta":"28 Jul 2026 · Youth","prompt":["Young people are often influenced by others of their own age (peer pressure). Do the disadvantages of peer pressure outweigh the advantages?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-39","task":2,"set":null,"type":"Advantages & Disadvantages","label":"Advantages & Disadvantages · অনুশীলন (report নয়) · Work","meta":"অনুশীলন (report নয়) · Work","prompt":["In many companies, more employees now work from home. Do the advantages of this outweigh the disadvantages?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-40","task":2,"set":null,"type":"Advantages & Disadvantages","label":"Advantages & Disadvantages · অনুশীলন (report নয়) · Money · Technology","meta":"অনুশীলন (report নয়) · Money · Technology","prompt":["Many people now pay for goods with mobile phone apps instead of cash. Does this have more advantages or more disadvantages?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-41","task":2,"set":null,"type":"Positive / Negative","label":"Positive / Negative · 12 Nov 2026 · Privacy · Internet ↻ একই topic 10 Nov-এ Advantage/Disadvantage হিসেবে এসেছে","meta":"12 Nov 2026 · Privacy · Internet ↻ একই topic 10 Nov-এ Advantage/Disadvantage হিসেবে এসেছে","prompt":["More people today put personal and private details online (address, phone number, card number) to do everyday things such as banking, shopping and socialising. Is this a positive or negative development?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-42","task":2,"set":null,"type":"Positive / Negative","label":"Positive / Negative · 20 Oct 2026 · Tourism","meta":"20 Oct 2026 · Tourism","prompt":["Organised tours to remote areas and communities are becoming more popular. Is this a positive or negative development for local people and the environment?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-43","task":2,"set":null,"type":"Positive / Negative","label":"Positive / Negative · 16 Oct 2026 · Sport · Business","meta":"16 Oct 2026 · Sport · Business","prompt":["Sport has become big business, with high earnings for professional players and the companies involved. Is this a positive or negative development for sport?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-44","task":2,"set":null,"type":"Positive / Negative","label":"Positive / Negative · 24 Aug 2026 · Food · Trade ↻ (+ Why?)","meta":"24 Aug 2026 · Food · Trade ↻ (+ Why?)","prompt":["Food now travels thousands of miles from farms before it reaches shoppers in cities. Why is this the case? Is it a positive or negative trend?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-45","task":2,"set":null,"type":"Positive / Negative","label":"Positive / Negative · 11 Aug 2026 · Energy","meta":"11 Aug 2026 · Energy","prompt":["Fossil fuels such as coal, oil and gas are the main energy source in many countries, but some nations are turning to solar and wind power. Is this a positive or negative development?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-46","task":2,"set":null,"type":"Positive / Negative","label":"Positive / Negative · 4 Aug 2026 · Society · Youth","meta":"4 Aug 2026 · Society · Youth","prompt":["Famous people are increasingly seen as role models and have a growing influence on young people. Is this a positive or negative development?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-47","task":2,"set":null,"type":"Positive / Negative","label":"Positive / Negative · 3 Aug 2026 · Children · Sport","meta":"3 Aug 2026 · Children · Sport","prompt":["Some children today take sport very seriously, while others play it only in their spare time. Is this a positive or negative development?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-48","task":2,"set":null,"type":"Positive / Negative","label":"Positive / Negative · 30 Jul 2026 · Work ↻ (+ Why?)","meta":"30 Jul 2026 · Work ↻ (+ Why?)","prompt":["Some countries have introduced laws limiting how many hours employees can work. Why have these laws been introduced? Is this a positive or negative development?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-49","task":2,"set":null,"type":"Positive / Negative","label":"Positive / Negative · 22 Jul 2026 · Culture ↻ (+ Why?)","meta":"22 Jul 2026 · Culture ↻ (+ Why?)","prompt":["In many countries people now wear Western-style clothes such as suits and jeans instead of traditional dress. Why is this? Is it a positive or negative development?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"},{"id":"wp-t2-50","task":2,"set":null,"type":"Positive / Negative","label":"Positive / Negative · 8 Jul 2026 · Consumerism","meta":"8 Jul 2026 · Consumerism","prompt":["People in many countries can now buy a wide range of household goods such as TVs, microwaves and rice cookers. Is this a positive or negative development?"],"img":null,"table":null,"source":"Recent Task 2 Questions & Band 7.5 Samples"}]}</script>
+<script id="writing-practice-2026-js">
+(function(){
+'use strict';
+var dataEl=document.getElementById('writingPracticeData');
+if(!dataEl) return;
+var DATA=JSON.parse(dataEl.textContent);
+var $=function(id){return document.getElementById(id);};
+var tab1=$('wpTab1'),tab2=$('wpTab2'),search=$('wpSearch'),chipsEl=$('wpChips'),listEl=$('wpList');
+var metaEl=$('wpMeta'),promptEl=$('wpPrompt'),figEl=$('wpFigure'),imgEl=$('wpImg'),tableEl=$('wpTable');
+var clockEl=$('wpClock'),timerBtn=$('wpTimerBtn'),resetBtn=$('wpTimerReset'),wordsEl=$('wpWords'),wordsWrap=$('wpWordsWrap');
+var targetEl=$('wpTarget'),progEl=$('wpProgress'),sentEl=$('wpSent'),paraEl=$('wpPara'),charsEl=$('wpChars'),usedEl=$('wpUsed');
+var timeMsg=$('wpTimeMsg'),textEl=$('wpText'),savedEl=$('wpSaved'),copyBtn=$('wpCopy'),clearBtn=$('wpClear'),whatsEl=$('wpWhats');
+var zoomEl=$('wpZoom'),zoomImg=$('wpZoomImg');
+var DUR={1:20*60,2:40*60}, TARGET={1:150,2:250};
+var task=1, filter='all', query='', current=null;
+var secondsLeft=DUR[1], running=false, endAt=0, tickId=null, startedAt=0, elapsedBefore=0;
+var matImages=null;
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+function allQ(){return task===1?DATA.task1:DATA.task2;}
+function findQ(id){var a=DATA.task1.concat(DATA.task2);for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null;}
+function fmt(sec){sec=Math.max(0,Math.round(sec));var m=Math.floor(sec/60),s=sec%60;return m+':'+(s<10?'0':'')+s;}
+function countWords(t){var m=t.trim().match(/\S+/g);return m?m.length:0;}
+function countSentences(t){var m=t.match(/[^.!?]+[.!?]+/g);return m?m.length:(t.trim()?1:0);}
+function countParagraphs(t){if(!t.trim())return 0;return t.trim().split(/\n\s*\n|\n/).filter(function(x){return x.trim();}).length;}
+function imageSrc(file){
+  if(!matImages){try{matImages=JSON.parse(document.getElementById('materialsData').textContent).images||{};}catch(e){matImages={};}}
+  return matImages[file]||'';
+}
+function chipDefs(){
+  if(task===1) return [['all','All 24']];
+  return [['all','All 74'],['recent','Recent Sets'],['Agree / Disagree','Agree / Disagree'],['Problem & Solution','Problem & Solution'],['Double Question','Double Question'],['Advantages & Disadvantages','Advantages'],['Positive / Negative','Positive / Negative']];
+}
+function renderChips(){
+  chipsEl.innerHTML='';
+  chipDefs().forEach(function(c){
+    var b=document.createElement('button');b.type='button';b.className='wp-chip'+(filter===c[0]?' on':'');b.textContent=c[1];
+    b.addEventListener('click',function(){filter=c[0];renderChips();renderList();});
+    chipsEl.appendChild(b);
+  });
+}
+function visibleQ(){
+  return allQ().filter(function(q){
+    if(task===2&&filter==='recent'&&!q.set)return false;
+    if(task===2&&filter!=='all'&&filter!=='recent'&&q.type!==filter)return false;
+    if(query){
+      var hay=(q.label+' '+q.type+' '+q.prompt.join(' ')).toLowerCase();
+      if(hay.indexOf(query)<0)return false;
+    }
+    return true;
+  });
+}
+function renderList(){
+  var qs=visibleQ();listEl.innerHTML='';
+  if(!qs.length){var d=document.createElement('div');d.className='wp-empty';d.textContent='No question matches your search.';listEl.appendChild(d);return;}
+  qs.forEach(function(q){
+    var b=document.createElement('button');b.type='button';b.className='wp-item'+(current&&current.id===q.id?' on':'');
+    var t=document.createElement('b');
+    if(lsGet('ij-writing-draft-'+q.id)){var dot=document.createElement('span');dot.className='wp-dot';dot.title='Draft saved';t.appendChild(dot);}
+    t.appendChild(document.createTextNode(q.label));
+    var sm=document.createElement('small');sm.textContent=q.prompt[0];
+    b.appendChild(t);b.appendChild(sm);
+    b.addEventListener('click',function(){select(q.id,true);});
+    listEl.appendChild(b);
+  });
+}
+function stopTimer(){running=false;if(tickId){clearInterval(tickId);tickId=null;}timerBtn.textContent=secondsLeft<DUR[task]&&secondsLeft>0?'Resume timer':'Start timer';}
+function paintClock(){
+  clockEl.textContent=fmt(secondsLeft);
+  clockEl.classList.toggle('warn',secondsLeft<=60&&secondsLeft>0);
+  clockEl.classList.toggle('up',secondsLeft<=0);
+  var used=DUR[task]-secondsLeft;
+  usedEl.textContent='Time used '+fmt(used);
+}
+function resetTimer(){
+  stopTimer();secondsLeft=DUR[task];elapsedBefore=0;timeMsg.classList.remove('show');paintClock();timerBtn.textContent='Start timer';
+}
+function tick(){
+  secondsLeft=Math.max(0,Math.round((endAt-Date.now())/1000));
+  paintClock();
+  if(secondsLeft<=0){
+    stopTimer();timerBtn.textContent='Start timer';timeMsg.classList.add('show');
+    if(navigator.vibrate)navigator.vibrate([200,100,200]);
+  }
+}
+timerBtn.addEventListener('click',function(){
+  if(running){elapsedBefore=DUR[task]-secondsLeft;stopTimer();return;}
+  if(secondsLeft<=0)secondsLeft=DUR[task];
+  timeMsg.classList.remove('show');
+  running=true;endAt=Date.now()+secondsLeft*1000;timerBtn.textContent='Pause';
+  tickId=setInterval(tick,250);tick();
+});
+resetBtn.addEventListener('click',resetTimer);
+function updateCounts(){
+  var t=textEl.value,w=countWords(t),target=TARGET[task];
+  wordsEl.textContent=w;
+  targetEl.textContent='/ '+target+'+ words';
+  wordsWrap.classList.toggle('reached',w>=target);
+  progEl.style.width=Math.min(100,Math.round(w/target*100))+'%';
+  sentEl.textContent=countSentences(t);
+  paraEl.textContent=countParagraphs(t);
+  charsEl.textContent=t.length;
+  updateWhats(w);
+}
+function updateWhats(w){
+  if(!current)return;
+  var msg='Assalamu Alaikum Bhaiya, ami website theke Writing Practice korechi.\n'
+    +'Task '+current.task+' — '+current.label+'\n'
+    +'Word count: '+(typeof w==='number'?w:countWords(textEl.value))+' words\n'
+    +'Amar lekha ta evaluate kore diben? Copy kore pathacchi.';
+  whatsEl.href='https://wa.me/8801987159563?text='+encodeURIComponent(msg);
+}
+var saveId=null;
+textEl.addEventListener('input',function(){
+  updateCounts();
+  if(!current)return;
+  savedEl.textContent='Saving draft…';
+  clearTimeout(saveId);
+  saveId=setTimeout(function(){
+    if(textEl.value.trim()){lsSet('ij-writing-draft-'+current.id,textEl.value);savedEl.textContent='Draft auto-saved ✓';}
+    else{lsDel('ij-writing-draft-'+current.id);savedEl.textContent='';}
+    renderList();
+  },450);
+});
+function select(id,scroll){
+  var q=findQ(id);if(!q)return;
+  current=q;task=q.task;
+  tab1.classList.toggle('on',task===1);tab2.classList.toggle('on',task===2);
+  tab1.setAttribute('aria-selected',task===1?'true':'false');
+  tab2.setAttribute('aria-selected',task===2?'true':'false');
+  metaEl.innerHTML='';
+  ['Task '+q.task,q.type,q.meta||'',q.unverified?'Chart only · question unverified':''].forEach(function(x){
+    if(!x)return;var sp=document.createElement('span');sp.textContent=x;
+    if(q.unverified&&x.indexOf('Chart only')===0)sp.className='wp-meta-warn';
+    metaEl.appendChild(sp);
+  });
+  var src=document.createElement('span');src.className='wp-meta-src';src.textContent=q.source;metaEl.appendChild(src);
+  promptEl.innerHTML='';
+  q.prompt.forEach(function(p){var el=document.createElement('p');el.className='wp-prompt';el.textContent=p;promptEl.appendChild(el);});
+  if(q.img){imgEl.src=imageSrc(q.img);imgEl.alt='Task 1 chart — '+q.label;figEl.hidden=false;}
+  else{figEl.hidden=true;imgEl.removeAttribute('src');}
+  if(q.table){tableEl.innerHTML=q.table;tableEl.hidden=false;}
+  else{tableEl.innerHTML='';tableEl.hidden=true;}
+  textEl.value=lsGet('ij-writing-draft-'+q.id)||'';
+  savedEl.textContent=textEl.value?'Draft restored ✓':'';
+  lsSet('ij-writing-last',q.id);
+  resetTimer();updateCounts();renderChips();renderList();
+  if(scroll&&window.innerWidth<=860){
+    var stage=document.querySelector('.wp-stage');
+    if(stage)stage.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+}
+function setTask(t){
+  task=t;filter='all';query='';search.value='';
+  var first=allQ()[0];if(first)select(first.id,false);
+}
+tab1.addEventListener('click',function(){setTask(1);});
+tab2.addEventListener('click',function(){setTask(2);});
+search.addEventListener('input',function(){query=search.value.trim().toLowerCase();renderList();});
+copyBtn.addEventListener('click',function(){
+  var t=textEl.value;
+  function done(){copyBtn.textContent='Copied ✓';setTimeout(function(){copyBtn.innerHTML='<svg class="ic"><use href="#i-book"/></svg>Copy my writing';},1800);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){textEl.select();document.execCommand('copy');done();});}
+  else{textEl.select();document.execCommand('copy');done();}
+});
+clearBtn.addEventListener('click',function(){
+  if(!textEl.value)return;
+  if(!window.confirm('Draft ta muche felba?'))return;
+  textEl.value='';if(current)lsDel('ij-writing-draft-'+current.id);
+  savedEl.textContent='';updateCounts();renderList();textEl.focus();
+});
+imgEl.addEventListener('click',function(){
+  if(!imgEl.src)return;zoomImg.src=imgEl.src;zoomEl.classList.add('open');
+});
+zoomEl.addEventListener('click',function(){zoomEl.classList.remove('open');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')zoomEl.classList.remove('open');});
+var last=lsGet('ij-writing-last');
+select(last&&findQ(last)?last:DATA.task1[0].id,false);
+window.__wpTest={countWords:countWords,countSentences:countSentences,countParagraphs:countParagraphs,fmt:fmt,
+  select:select,getCurrent:function(){return current;},getSeconds:function(){return secondsLeft;},
+  dataCounts:{task1:DATA.task1.length,task2:DATA.task2.length}};
 })();
 </script>
 </body>
