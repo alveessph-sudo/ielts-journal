@@ -648,6 +648,73 @@ footer{border-top:1px solid rgba(139,123,255,.22)}
 @media(prefers-reduced-motion:reduce){.skill:hover,.prog:hover,.folder:hover{transform:none}.tv-card:hover .tv-img{transform:none}}
 #writing-practice{--eb:#FF8FB4}.wx-start{background:linear-gradient(120deg,#6D5DF0,#159E8C)}.wx-mode.full .wx-start{background:linear-gradient(120deg,#E8437E,#E8930C)}.wp-chip{min-height:44px}
 </style>
+
+<style id="grid-audit-fix-2026">
+/* ===== Grid audit fix: folders must never squeeze (root cause was inline display:grid on #folders) ===== */
+#folders{display:block}
+#folders .f-grp{grid-column:auto}
+#folders .f-grid{display:grid;gap:1rem;margin:.35rem 0 1.35rem;align-items:stretch}
+#folders .f-grid>*{min-width:0}
+#folders .folder{min-width:0;overflow-wrap:break-word}
+#folders .folder h3,#folders .folder p{overflow-wrap:break-word}
+#folders .f-body{min-width:0}
+#folders .f-prog{flex-wrap:wrap}
+#folders .f-prog .p-track{min-width:56px}
+#folders .f-prog small{white-space:normal}
+#folders .f-grid[data-n="1"]{grid-template-columns:minmax(0,400px)}
+#folders .f-grid[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#folders .f-grid[data-n="5"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+#folders .f-grid[data-n="5"] .folder:last-child{grid-column:auto;width:auto;justify-self:stretch}
+@media(min-width:1400px){
+  #folders .f-grid[data-n="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:840px){
+  #folders .f-grid[data-n="5"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #folders .f-grid[data-n="5"] .folder:last-child{grid-column:1/-1;width:min(100%,calc(50% - .5rem));justify-self:center}
+}
+@media(max-width:720px){
+  #folders .f-grid{gap:.8rem}
+  #folders .f-grid[data-n="5"] .folder:last-child{width:min(100%,calc(50% - .4rem))}
+}
+@media(max-width:480px){
+  #folders .f-grid[data-n="1"]{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+  #folders .folder h3{font-size:1.08rem;line-height:1.3}
+  #folders .folder p{font-size:.86rem;line-height:1.55}
+  #folders .f-body{padding:1.1rem}
+}
+@media(max-width:359px){
+  #folders .f-grid[data-n="2"],#folders .f-grid[data-n="5"]{grid-template-columns:minmax(0,1fr)}
+  #folders .f-grid[data-n="5"] .folder:last-child{grid-column:auto;width:auto;justify-self:stretch}
+  .lib-squares{grid-template-columns:minmax(0,1fr)}
+}
+/* ===== Same bug class: guard every card grid against squeeze/orphans ===== */
+.skill-grid>*,.tests-grid>*,.tv-grid>*,.calc-grid>*,.tiles>*,.wm-tiles>*,.wx-modes>*,
+.lib-squares>*,.dash>*,.prog-grid>*,.mat-grid>*,.overall-grid>*{min-width:0}
+.dash>*,.overall-grid>*{overflow-wrap:break-word}
+@media(min-width:721px) and (max-width:1024px){
+  .calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calc-grid>*:last-child{grid-column:1/-1}
+}
+@media(min-width:641px) and (max-width:920px){
+  .tv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tv-grid>*:last-child{grid-column:1/-1;width:min(100%,calc(50% - .55rem));justify-self:center}
+}
+@media(min-width:561px) and (max-width:720px){
+  .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tests-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wm-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wm-tiles>*:last-child{grid-column:1/-1}
+}
+@media(min-width:561px) and (max-width:760px){
+  .wx-modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:381px) and (max-width:560px){
+  .stats>*:last-child{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1875,7 +1942,7 @@ function updateViews(){
   updatePreviewVisibility();
   const q = document.getElementById('testSearch').value.trim();
   const showGrid = !!folder || !!q || currentFilter !== 'all';
-  document.getElementById('folders').style.display = showGrid ? 'none' : 'grid';
+  document.getElementById('folders').style.display = showGrid ? 'none' : 'block';
   document.getElementById('testsGrid').style.display = showGrid ? '' : 'none';
   document.getElementById('crumb').style.display = folder ? 'flex' : 'none';
   if(folder) document.getElementById('crumbName').textContent = FOLD[folder].n;
