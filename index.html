@@ -384,6 +384,82 @@ img{max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){.wp-progress i{transition:none}}
 </style>
+
+<style id="square-cards-course-font-2026">
+/* ===== Square library cards (owner: square dile jayga bachto) ===== */
+.lib-squares{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;margin:0 0 1.6rem;align-items:stretch}
+.lib-squares .rp-quick{margin:0;min-width:0}
+.lib-squares .pv-wrap{display:contents}
+.lib-squares .rp-banner{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.9rem;width:100%;height:100%;min-height:238px;aspect-ratio:1/.88;padding:1.35rem;border-radius:24px;text-align:left}
+.lib-squares .rp-banner .rp-left{display:flex;flex-direction:column;align-items:flex-start;gap:.95rem;min-width:0}
+.lib-squares .rp-banner .rp-left>.ic{width:52px;height:52px;padding:13px;border-radius:16px;background:rgba(255,255,255,.20);border:1px solid rgba(255,255,255,.38);box-shadow:0 14px 30px -12px rgba(0,0,0,.55)}
+.lib-squares .rp-banner .rp-left>span{font-size:1.38rem;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+.lib-squares .rp-banner .rp-sub{font-size:.94rem;line-height:1.55;margin-top:.45rem;color:rgba(255,255,255,.92)}
+.lib-squares .rp-banner .rp-count{margin-top:auto;font-size:.82rem;padding:.38rem .8rem}
+.lib-squares .pv-strip{display:flex;flex-direction:column;min-height:238px;aspect-ratio:1/.88;padding:1.35rem;border-radius:24px;min-width:0}
+.lib-squares .pv-head{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1rem;margin:0;flex-wrap:nowrap}
+.lib-squares .pv-title{flex-direction:column;align-items:flex-start;gap:.95rem}
+.lib-squares .pv-title .pv-ic{width:52px;height:52px;border-radius:16px}
+.lib-squares .pv-title .pv-ic .ic{width:26px;height:26px}
+.lib-squares .pv-title h3{font-size:1.38rem;line-height:1.25}
+.lib-squares .pv-title small{font-size:.94rem;margin-top:.4rem;line-height:1.5}
+.lib-squares .pv-actions{margin-top:auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.lib-squares .pv-btn{justify-content:center;min-height:48px;padding:.6rem .5rem;font-size:.92rem;border-radius:14px}
+.lib-squares .pv-body{grid-column:1/-1}
+.lib-squares .pv-body.pv-collapsed{display:none}
+.lib-squares .pv-body:not(.pv-collapsed){animation:pvIn .35s ease}
+@keyframes pvIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(max-width:1279px){.lib-squares{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+ .lib-squares{gap:.8rem;margin-bottom:1.25rem}
+ .lib-squares .rp-banner,.lib-squares .pv-strip{min-height:196px;aspect-ratio:auto;padding:1.05rem;border-radius:20px}
+ .lib-squares .rp-banner{gap:.7rem}
+ .lib-squares .rp-banner .rp-left{gap:.7rem}
+ .lib-squares .rp-banner .rp-left>.ic{width:44px;height:44px;padding:11px;border-radius:14px}
+ .lib-squares .rp-banner .rp-left>span{font-size:1.12rem}
+ .lib-squares .rp-banner .rp-sub{font-size:.82rem;line-height:1.5}
+ .lib-squares .rp-banner .rp-count{font-size:.74rem}
+ .lib-squares .pv-head{gap:.7rem}
+ .lib-squares .pv-title{gap:.7rem}
+ .lib-squares .pv-title .pv-ic{width:44px;height:44px;border-radius:14px}
+ .lib-squares .pv-title h3{font-size:1.12rem}
+ .lib-squares .pv-title small{font-size:.82rem}
+ .lib-squares .pv-actions{grid-template-columns:1fr;gap:.45rem}
+ .lib-squares .pv-btn{min-height:44px;font-size:.86rem}
+}
+@media(max-width:380px){
+ .lib-squares .rp-banner .rp-left>span,.lib-squares .pv-title h3{font-size:1.02rem}
+ .lib-squares .rp-banner .rp-sub,.lib-squares .pv-title small{font-size:.78rem}
+}
+@media(prefers-reduced-motion:reduce){.lib-squares .pv-body:not(.pv-collapsed){animation:none}}
+/* ===== Bigger course typography (owner: course er font onek choto) ===== */
+#programs .sec-head h2{font-size:clamp(2.1rem,3.4vw,3rem);line-height:1.15}
+#programs .sec-head p{font-size:1.12rem;line-height:1.85}
+.prog h3{font-size:1.52rem;line-height:1.32}
+.prog .aud{font-size:1.08rem;line-height:1.8;margin:.7rem 0 1.3rem}
+.prog .pl{gap:.8rem}
+.prog .pl li{font-size:1.1rem;line-height:1.72;padding-left:2rem}
+.prog .pl li::before{top:.34em;width:17px;height:17px;background-size:10px}
+.prog-flag{font-size:.8rem;padding:.5rem 1.1rem}
+.prog .enroll{gap:1rem;padding:1.15rem}
+.prog .enroll .pr{font-size:1.08rem}
+.prog .enroll .pr b{font-size:2.05rem}
+.prog .enroll .pr small{font-size:.84rem}
+.prog .enroll .go{font-size:1.05rem;min-height:56px;padding:.95rem 1.1rem}
+.prog .enroll .go .ic{width:20px;height:20px}
+@media(max-width:720px){
+ #programs .sec-head p{font-size:1.04rem;line-height:1.85}
+ .prog h3{font-size:1.42rem}
+ .prog .aud{font-size:1.04rem}
+ .prog .pl li{font-size:1.05rem;line-height:1.75;padding-left:1.9rem}
+ .prog .enroll .pr b{font-size:1.95rem}
+ .prog .enroll .go{font-size:1rem;min-height:56px}
+}
+@media(max-width:480px){
+ .prog h3{font-size:1.34rem}
+ .prog .pl li{font-size:1.02rem}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -517,7 +593,7 @@ img{max-width:100%}
    <div><h2>Practice library</h2><p>Open a folder to see its tests: full CDI tests, 20 MCQ + Note Completion passage drills, plus short question-type drills. Log your score after each test to track your band.</p></div>
    <div class="progress"><div class="p-top"><span id="progressText" style="color:var(--success)">0 of 167 tests completed</span><span id="progressPercent" style="color:var(--text-muted)">0%</span></div><div class="p-track"><div class="progress-fill" id="progressFill"></div></div></div>
   </div>
-  <div class="rp-quick"><a href="#practice-library" class="btn-rp rp-banner" onclick="goSkill('reading-practice')" aria-label="Open Reading Practice, 50 tests"><span class="rp-left"><svg class="ic"><use href="#i-book"/></svg><span>Reading Practice<span class="rp-sub">50 timed passage tests, ready to start</span></span></span><span class="rp-count">50 tests</span></a></div><div class="rp-quick pd-quick"><a href="#practice-library" class="btn-rp rp-banner pd-banner" onclick="goSkill('passage-drills')" aria-label="Open Passage Drills, 20 drills"><span class="rp-left"><svg class="ic"><use href="#i-trophy"/></svg><span>Passage Drills<span class="rp-sub">10 MCQ + 10 Note Completion passages, 14 questions each</span></span></span><span class="rp-count">20 drills</span></a></div>
+  <div class="lib-squares"><div class="rp-quick sq-item"><a href="#practice-library" class="btn-rp rp-banner" onclick="goSkill('reading-practice')" aria-label="Open Reading Practice, 50 tests"><span class="rp-left"><svg class="ic"><use href="#i-book"/></svg><span>Reading Practice<span class="rp-sub">50 timed passage tests, ready to start</span></span></span><span class="rp-count">50 tests</span></a></div><div class="rp-quick pd-quick sq-item"><a href="#practice-library" class="btn-rp rp-banner pd-banner" onclick="goSkill('passage-drills')" aria-label="Open Passage Drills, 20 drills"><span class="rp-left"><svg class="ic"><use href="#i-trophy"/></svg><span>Passage Drills<span class="rp-sub">10 MCQ + 10 Note Completion passages, 14 questions each</span></span></span><span class="rp-count">20 drills</span></a></div>
   <div class="pv-wrap" id="previewStrips">
    <section class="pv-strip pv-listening" aria-label="Listening preview">
     <div class="pv-head">
@@ -527,8 +603,7 @@ img{max-width:100%}
       <button type="button" class="pv-btn pv-toggle" id="pvToggleListening" onclick="togglePreview('listening')" aria-expanded="false" aria-controls="pvBodyListening"><span class="pv-toggle-label">Show</span><span class="pv-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
      </div>
     </div>
-    <div class="pv-body pv-collapsed" id="pvBodyListening"><div class="pv-inner"><div class="tests-grid pv-grid" id="pvGridListening"></div></div></div>
-   </section>
+       </section>
    <section class="pv-strip pv-rp" aria-label="Reading Practice preview">
     <div class="pv-head">
      <div class="pv-title"><span class="pv-ic"><svg class="ic"><use href="#i-book"/></svg></span><div><h3>Reading Practice</h3><small>50 tests &bull; previewing 3</small></div></div>
@@ -537,8 +612,10 @@ img{max-width:100%}
       <button type="button" class="pv-btn pv-toggle" id="pvToggleReadingPractice" onclick="togglePreview('reading-practice')" aria-expanded="false" aria-controls="pvBodyReadingPractice"><span class="pv-toggle-label">Show</span><span class="pv-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
      </div>
     </div>
-    <div class="pv-body pv-collapsed" id="pvBodyReadingPractice"><div class="pv-inner"><div class="tests-grid pv-grid" id="pvGridReadingPractice"></div></div></div>
-   </section>
+       </section>
+   <div class="pv-body pv-collapsed" id="pvBodyListening"><div class="pv-inner"><div class="tests-grid pv-grid" id="pvGridListening"></div></div></div>
+   <div class="pv-body pv-collapsed" id="pvBodyReadingPractice"><div class="pv-inner"><div class="tests-grid pv-grid" id="pvGridReadingPractice"></div></div></div>
+  </div>
   </div>
   <div class="dash" id="dash"></div>
   <div class="toolbar">
