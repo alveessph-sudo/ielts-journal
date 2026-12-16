@@ -2839,10 +2839,13 @@ const FOLD = {
   notetable: { n: 'Note / Table / Flow-chart', d: 'complete notes, tables & flow-charts', i: 'i-book', c: 'var(--violet)' },
   diagramlabel: { n: 'Diagram Label Completion', d: 'label the diagram from the word bank', i: 'i-search', c: 'var(--violet)' },
   listselect: { n: 'List Selection', d: 'choose the correct letters', i: 'i-check', c: 'var(--violet)' },
+  'reading-drills': { n: 'Reading Drills', d: '14 question types \u00b7 50 sets each \u00b7 700 drills in one folder', i: 'i-book', c: 'var(--violet)' },
   mcqpassage: { n: 'MCQ Passage', d: 'passage drills', i: 'i-trophy', c: 'var(--violet)' },
   notepassage: { n: 'Note Completion', d: 'passage drills', i: 'i-pen', c: 'var(--violet)' }
 };
+const RD_TYPES = ['tfng','ynng','mcq','listselect','headings','matchinfo','matchfeat','matchend','gapfill','sentencecomp','shortanswer','summarycomp','notetable','diagramlabel'];
 function inFolder(item, f){
+  if (f === 'reading-drills') return RD_TYPES.indexOf(item.type) >= 0;
   if (f === 'passage-drills') return item.seg === 'passage-drills';
   if (f === 'reading-practice') return item.seg === 'practice';
   if (f === 'reading') return item.type === 'reading' && item.seg !== 'practice';
@@ -2855,20 +2858,7 @@ function renderFolders(){
     { k:'listening',        tag:'Full Test \u00b7 Audio' },
     { k:'reading-practice', tag:'Reading Practice' },
     { k:'passage-drills',   tag:'Passage Drill' },
-    { k:'tfng',             tag:'Question Drill \u00b7 50 Sets' },
-    { k:'ynng',             tag:'Question Drill \u00b7 50 Sets' },
-    { k:'mcq',              tag:'Question Drill \u00b7 50 Sets' },
-    { k:'listselect',       tag:'Question Drill \u00b7 50 Sets' },
-    { k:'headings',         tag:'Question Drill \u00b7 50 Sets' },
-    { k:'matchinfo',        tag:'Question Drill \u00b7 50 Sets' },
-    { k:'matchfeat',        tag:'Question Drill \u00b7 50 Sets' },
-    { k:'matchend',         tag:'Question Drill \u00b7 50 Sets' },
-    { k:'gapfill',          tag:'Question Drill \u00b7 50 Sets' },
-    { k:'sentencecomp',     tag:'Question Drill \u00b7 50 Sets' },
-    { k:'shortanswer',      tag:'Question Drill \u00b7 50 Sets' },
-    { k:'summarycomp',      tag:'Question Drill \u00b7 50 Sets' },
-    { k:'notetable',        tag:'Question Drill \u00b7 50 Sets' },
-    { k:'diagramlabel',     tag:'Question Drill \u00b7 50 Sets' }
+    { k:'reading-drills',  tag:'Reading Drills \u00b7 14 Types \u00b7 700 Sets' }
   ];
   const card = (o, idx) => {
     const t = o.k, all = testSpecs.filter(x => inFolder(x, t)), done = all.filter(x => completedTests.includes(x.id)).length;
@@ -3039,10 +3029,10 @@ function renderAll(){
  var c=content(cur),ph="";
  MODS.forEach(function(m){
   var x=c.o[m[0]],btn="";
-  if(m[0]=="W")btn='<div class="rt-act"><button type="button" class="btn-secondary" onclick="openForm(\'writing\')">লেখা মূল্যায়নের জন্য পাঠান</button></div>';
-  if(m[0]=="S"&&(special(cur)=="mock"||special(cur)=="final"||special(cur)=="mid"||cur==1))btn='<div class="rt-act"><button type="button" class="btn-secondary" onclick="openForm(\'mock\')">1-on-1 মক বুক করুন</button></div>';
+  if(m[0]=="W")btn='<div class="rt-act"><button type="button" class="btn-secondary" onclick="openForm(\'writing\')">Send for Evaluation</button></div>';
+  if(m[0]=="S"&&(special(cur)=="mock"||special(cur)=="final"||special(cur)=="mid"||cur==1))btn='<div class="rt-act"><button type="button" class="btn-secondary" onclick="openForm(\'mock\')">Book 1-on-1 Mock</button></div>';
   ph+='<div class="rt-m" style="--c:'+m[2]+'"><label><input type="checkbox" data-m="'+m[0]+'"'+(st[cur+m[0]]?" checked":"")+'><div style="flex:1"><h4>'+m[1]+'<span>'+m[3]+'</span></h4><p><b>'+x.h+'</b></p><ol class="rt-steps">'+x.s.map(function(t){return "<li>"+t+"</li>"}).join("")+'</ol></div></label>'+btn+'</div>'});
- document.getElementById("rtPanel").innerHTML='<div class="rt-ph"><div><h3>Day '+cur+': '+c.t+'</h3><p>প্রতিদিন প্রায় ৩ ঘণ্টা। প্রতিটি অংশ শেষ করে টিক দিন।</p></div></div><div class="rt-aim"><b>লক্ষ্য ('+(goal=="75"?"Band 7.5":"Band 7")+'):</b> '+(goal=="75"?"Listening ৩২+, Reading ৩৩+":"Listening ৩০+, Reading ৩০+")+'। Writing ও Speaking-এ প্রতিটি ক্রাইটেরিয়ায় ৭ বা তার বেশি।</div><div class="rt-mods">'+ph+'</div><div class="rt-foot"><div class="rt-nav"><button type="button" class="btn-secondary" id="rtPrev"'+(cur==1?" disabled":"")+'>← আগের দিন</button><button type="button" class="btn-secondary" id="rtNext"'+(cur==60?" disabled":"")+'>পরের দিন →</button></div><button type="button" class="btn-primary" id="rtAll">'+(isDone(cur)?"সব টিক তুলে নিন":"আজকের সব অংশ সম্পন্ন")+'</button></div>'}
+ document.getElementById("rtPanel").innerHTML='<div class="rt-ph"><div><h3>Day '+cur+': '+c.t+'</h3><p>প্রতিদিন প্রায় ৩ ঘণ্টা। প্রতিটি অংশ শেষ করে টিক দিন।</p></div></div><div class="rt-aim"><b>লক্ষ্য ('+(goal=="75"?"Band 7.5":"Band 7")+'):</b> '+(goal=="75"?"Listening ৩২+, Reading ৩৩+":"Listening ৩০+, Reading ৩০+")+'। Writing ও Speaking-এ প্রতিটি ক্রাইটেরিয়ায় ৭ বা তার বেশি।</div><div class="rt-mods">'+ph+'</div><div class="rt-foot"><div class="rt-nav"><button type="button" class="btn-secondary" id="rtPrev"'+(cur==1?" disabled":"")+'>← Previous Day</button><button type="button" class="btn-secondary" id="rtNext"'+(cur==60?" disabled":"")+'>Next Day →</button></div><button type="button" class="btn-primary" id="rtAll">'+(isDone(cur)?"Uncheck All":"Mark All Done")+'</button></div>'}
 var sec=document.getElementById("routine");
 sec.addEventListener("click",function(e){
  var t=e.target.closest("button");if(!t)return;
@@ -6217,7 +6207,8 @@ var page=document.getElementById('folderPage'); if(!page) return;
 var scrollEl=document.getElementById('fpScroll');
 var grid=document.getElementById('fpGrid');
 var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var cur=null, filter='all', query='', sortMode='default';
+var cur=null, filter='all', query='', sortMode='default', subcat='all';
+var RD_TYPES=['tfng','ynng','mcq','listselect','headings','matchinfo','matchfeat','matchend','gapfill','sentencecomp','shortanswer','summarycomp','notetable','diagramlabel'];
 var returnY=null, returnHash='', deepLink=false, closing=false, closeTimer=null, lastTrigger=null;
 function $(id){return document.getElementById(id);}
 function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -6233,7 +6224,7 @@ function paintHeader(){
  $('fpEyebrow').textContent='IELTS Practice · '+all.length+' tests';
  $('fpTitle').textContent=f.n;
  $('fpCrumbName').textContent=f.n;
- $('fpDesc').textContent=f.n+' — '+f.d+'. Ekta test beche nao, timer diye exam dao, submit kore prottek answer-er analysis dekho.';
+ $('fpDesc').textContent=cur==='reading-drills'?'14 question types, prottektay 50 sets — niche type beche nao, timer diye drill dao, submit kore evidence highlight + why analysis dekho.':(f.n+' — '+f.d+'. Ekta test beche nao, timer diye exam dao, submit kore prottek answer-er analysis dekho.');
  $('fpStatTotal').textContent=all.length;
  $('fpStatDone').textContent=done;
  $('fpStatLeft').textContent=all.length-done;
@@ -6241,9 +6232,28 @@ function paintHeader(){
  $('fpProgPct').textContent=p+'%';
  $('fpProgFill').style.width=p+'%';
 }
+function paintSubcats(){
+ var bar=$('fpSubcats');
+ if(cur!=='reading-drills'){ if(bar)bar.hidden=true; return; }
+ if(!bar){
+  bar=document.createElement('div');bar.id='fpSubcats';bar.className='fp-subcats';
+  bar.setAttribute('role','group');bar.setAttribute('aria-label','Reading drill question types');
+  var tb=page.querySelector('.fp-toolbar');
+  tb.parentNode.insertBefore(bar,tb);
+ }
+ bar.hidden=false;
+ var counts={};folderTests(cur).forEach(function(x){counts[x.type]=(counts[x.type]||0)+1;});
+ var html='<button type="button" class="fp-subcat'+(subcat==='all'?' on':'')+'" onclick="fpSetSubcat(\'all\',this)">All Types <b>700</b></button>';
+ RD_TYPES.forEach(function(t){
+  html+='<button type="button" class="fp-subcat'+(subcat===t?' on':'')+'" onclick="fpSetSubcat(\''+t+'\',this)">'+esc(FOLD[t].n)+' <b>'+(counts[t]||0)+'</b></button>';
+ });
+ bar.innerHTML=html;
+}
 function renderGrid(){
  if(!cur)return;
+ paintSubcats();
  var all=folderTests(cur), q=query.toLowerCase().trim();
+ if(cur==='reading-drills'&&subcat!=='all')all=all.filter(function(x){return x.type===subcat;});
  var list=all.filter(function(item){
   var done=completedTests.indexOf(item.id)>=0;
   if(filter==='completed'&&!done)return false;
@@ -6269,7 +6279,7 @@ function renderGrid(){
 }
 function render(){paintHeader();renderGrid();}
 function resetControls(){
- filter='all';query='';sortMode='default';
+ filter='all';query='';sortMode='default';subcat='all';
  var si=$('fpSearch'); if(si)si.value='';
  var so=$('fpSort'); if(so)so.value='default';
  page.querySelectorAll('[data-fp-filter]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-fp-filter')==='all');});
@@ -6330,6 +6340,13 @@ function closePage(opts){
 }
 function fromHash(){
  var m=(location.hash||'').match(/^#practice\/([a-z0-9-]+)$/);
+ if(m&&RD_TYPES.indexOf(m[1])>=0){
+  var t=m[1];
+  if(cur!=='reading-drills'||!page.classList.contains('open'))openPage('reading-drills',{fromHash:true,noFocus:true});
+  subcat=t;renderGrid();
+  try{history.replaceState({ijFolder:'reading-drills'},'','#practice/reading-drills');}catch(e){}
+  return true;
+ }
  if(m&&validFolder(m[1])){
   if(cur!==m[1]||!page.classList.contains('open'))openPage(m[1],{fromHash:true,noFocus:true});
   return true;
@@ -6338,14 +6355,23 @@ function fromHash(){
  return false;
 }
 /* Public overrides: every existing entry point now opens the PAGE. */
-window.openFolder=function(t){return openPage(t);};
+window.openFolder=function(t){
+ if(RD_TYPES.indexOf(t)>=0){
+  var ok=openPage('reading-drills');
+  if(ok){subcat=t;renderGrid();}
+  return ok;
+ }
+ return openPage(t);
+};
 window.closeFolder=function(){return closePage();};
-window.togglePreview=function(key){return openPage(key);};
+window.togglePreview=function(key){return window.openFolder(key);};
 window.fpSetFilter=function(v,btn){
  filter=v;
  page.querySelectorAll('[data-fp-filter]').forEach(function(b){b.classList.toggle('on',b===btn||b.getAttribute('data-fp-filter')===v);});
  renderGrid();
 };
+window.fpSetSubcat=function(v,btn){subcat=v||'all';renderGrid();
+ var sc=$('fpScroll');if(sc)sc.scrollTo({top:0,behavior:'smooth'});};
 window.fpOnSearch=function(v){query=v||'';renderGrid();};
 window.fpOnSort=function(v){sortMode=v||'default';renderGrid();};
 window.fpReset=function(){resetControls();renderGrid();var si=$('fpSearch');if(si)si.focus();};
@@ -6477,7 +6503,7 @@ function renderSpeaking(){
  +'<div class="aio-side"><div class="aio-panel" id="aioSpCard"></div>'
  +'<div class="aio-panel"><h3>Self-check — nijeke jachai koro</h3><div class="aio-check">'
  +["Fluency: theme theme na giye smoothly bolte perechi","Vocabulary: topic-er collocation/idiom use korechi","Grammar: complex sentence + tense thik chilo","Pronunciation: clear, word stress thik chilo","Answer lomba korechi — karon + example diyechi"].map(function(c){return '<label><input type="checkbox"> '+c+'</label>'}).join("")
- +'</div><div class="aio-row"><button type="button" class="aio-btn" onclick="aioDescriptors()">Band descriptors dekho</button>'
+ +'</div><div class="aio-row"><button type="button" class="aio-btn" onclick="aioDescriptors()">View Band Descriptors</button>'
  +'<button type="button" class="aio-btn" id="aioRecBtn" onclick="aioRecord()">● Record (optional)</button><span id="aioRecMsg" style="color:var(--text-muted);font-size:.85rem"></span></div>'
  +'<audio id="aioRecAudio" controls style="display:none;width:100%;margin-top:.7rem"></audio></div></div></div>';
  renderSpCard();setTimer(spDur());
@@ -6579,7 +6605,7 @@ function renderVocab(){
  }
  var t=VOC[voc.topic];
  body.innerHTML='<div class="aio-row" style="margin:0 0 1rem"><button type="button" class="aio-btn" onclick="aioVocBack()">← All topics</button>'
- +'<button type="button" class="aio-btn pri" onclick="aioVocQuizStart()">▶ Quiz dao (10 question)</button></div>'
+ +'<button type="button" class="aio-btn pri" onclick="aioVocQuizStart()">▶ Start Quiz (10 Questions)</button></div>'
  +'<h3 style="margin-bottom:.8rem">'+esc(t.topic)+' — '+t.words.length+' words</h3>'
  +'<div class="aio-words">'+t.words.map(function(w){
    return '<div class="aio-word"><b>'+esc(w.w)+'</b><div class="m">'+esc(w.m)+'</div><div class="e">“'+esc(w.e)+'”</div><div class="c">Collocation: '+esc(w.c)+'</div></div>';
@@ -6608,7 +6634,7 @@ function renderVocQuiz(){
  if(!cur){
   body.innerHTML='<div class="aio-panel"><div class="aio-q">Score: '+q.score+' / '+q.qs.length+'</div>'
   +'<p style="color:var(--text-secondary);margin-top:.4rem">'+(q.score>=8?"Darun! Ei topic-er word gula ekhon writing/speaking-e use koro.":q.score>=5?"Bhalo hocche — bhul word gula abar pore nao.":"Word list ta abar pore quiz dao, hoye jabe.")+'</p>'
-  +'<div class="aio-row"><button type="button" class="aio-btn pri" onclick="aioVocQuizStart()">↺ Abar quiz</button><button type="button" class="aio-btn" onclick="aioVocBack()">← Topics</button></div></div>';
+  +'<div class="aio-row"><button type="button" class="aio-btn pri" onclick="aioVocQuizStart()">↺ Retake Quiz</button><button type="button" class="aio-btn" onclick="aioVocBack()">← Topics</button></div></div>';
   return;
  }
  body.innerHTML='<div class="aio-panel"><div class="aio-meta">'+esc(VOC[voc.topic].topic)+' quiz · Question '+(q.i+1)+' / '+q.qs.length+' · Score '+q.score+'</div>'
@@ -6625,7 +6651,7 @@ window.aioVocAnswer=function(i){
  });
  var meta=document.querySelector('.aio-meta');if(meta)meta.textContent=meta.textContent.replace(/Score \d+/,'Score '+q.score);
  $("aioVocWhy").innerHTML='<div class="aio-why"><b>'+(right?"✓ Thik!":"✗ Bhul.")+'</b> <b>'+esc(cur.w.w)+'</b> — '+esc(cur.w.m)+'<br>Example: “'+esc(cur.w.e)+'”<br>Collocation: '+esc(cur.w.c)+'</div>'
- +'<div class="aio-row"><button type="button" class="aio-btn pri" onclick="aioVocNext()">'+(q.i+1>=q.qs.length?"Result dekho":"Next →")+'</button></div>';
+ +'<div class="aio-row"><button type="button" class="aio-btn pri" onclick="aioVocNext()">'+(q.i+1>=q.qs.length?"View Result":"Next →")+'</button></div>';
 };
 window.aioVocNext=function(){voc.quiz.i++;voc.quiz.answered=false;renderVocQuiz();};
 /* ---------- GRAMMAR ---------- */
@@ -6648,7 +6674,7 @@ function renderGrQuiz(){
  if(!cur){
   body.innerHTML='<div class="aio-panel"><div class="aio-q">Score: '+q.score+' / '+q.qs.length+'</div>'
   +'<p style="color:var(--text-secondary);margin-top:.4rem">'+(q.score>=16?"Excellent! Ei grammar ekhon writing-e apply koro.":q.score>=10?"Bhalo — bhul gula-r why abar mone koro.":"Abar try koro, prottek why mon diye poro.")+'</p>'
-  +'<div class="aio-row"><button type="button" class="aio-btn pri" onclick="aioGrTopic('+gr.topic+')">↺ Abar dao</button><button type="button" class="aio-btn" onclick="aioGrBack()">← Topics</button></div></div>';
+  +'<div class="aio-row"><button type="button" class="aio-btn pri" onclick="aioGrTopic('+gr.topic+')">↺ Try Again</button><button type="button" class="aio-btn" onclick="aioGrBack()">← Topics</button></div></div>';
   return;
  }
  body.innerHTML='<div class="aio-panel"><div class="aio-meta">'+esc(GR[gr.topic].topic)+' · Question '+(q.i+1)+' / '+q.qs.length+' · Score '+q.score+'</div>'
@@ -6666,7 +6692,7 @@ window.aioGrAnswer=function(i){
   b.disabled=true;if(idx===cur.a)b.classList.add("right");else if(idx===i)b.classList.add("wrong");
  });
  $("aioGrWhy").innerHTML='<div class="aio-why"><b>'+(right?"✓ Thik!":"✗ Bhul — sothik answer: "+esc(cur.options[cur.a]))+'</b><br>'+esc(cur.why)+'</div>'
- +'<div class="aio-row"><button type="button" class="aio-btn pri" onclick="aioGrNext()">'+(q.i+1>=q.qs.length?"Result dekho":"Next →")+'</button></div>';
+ +'<div class="aio-row"><button type="button" class="aio-btn pri" onclick="aioGrNext()">'+(q.i+1>=q.qs.length?"View Result":"Next →")+'</button></div>';
 };
 window.aioGrNext=function(){gr.quiz.i++;gr.quiz.answered=false;renderGrQuiz();};
 var sc=$("aioSpCount");
@@ -6816,7 +6842,7 @@ html{scroll-padding-top:74px}
   var GROUPS=[
     {t:'Full Tests',s:'Real exam format · timer shoho',keys:['reading','listening','reading-practice']},
     {t:'Passage Drills',s:'Boro passage · 14 questions kore',keys:['passage-drills']},
-    {t:'Reading Drills by Question Type',s:'14 types · prottektay 50 sets · durbol type dhore practice',keys:null}
+    {t:'Reading Drills',s:'14 question types · 700 sets · ek folder-ei shob',keys:['reading-drills']}
   ];
   function groupFolders(){
     var grid=document.querySelector('#folders .f-grid, #folders .ip-grid');
@@ -6847,7 +6873,7 @@ html{scroll-padding-top:74px}
       '<button type="button" data-go="listening">Listening · 35</button>'+
       '<button type="button" data-go="reading-practice">Reading Practice · 50</button>'+
       '<button type="button" data-go="passage-drills">Passage Drills · 20</button>'+
-      '<button type="button" data-go="tfng">Question-Type Drills · 700</button>'+
+      '<button type="button" data-go="reading-drills">Reading Drills · 700</button>'+
       '<a href="#wxExam" onclick="if(window.__ijStartWriting){__ijStartWriting();return false;}">Writing · 98</a>'+
       '<a href="#speaking" onclick="openAIO(\'speaking\');return false">Speaking</a>'+
       '<a href="#vocabulary" onclick="openAIO(\'vocabulary\');return false">Vocabulary &amp; Grammar</a>';
@@ -6860,22 +6886,66 @@ html{scroll-padding-top:74px}
     folders.parentNode.insertBefore(trust,folders.nextSibling);
   }
 
-  /* ---- Registration (backend plug-in ready + WhatsApp interim) ----
-     Owner: Supabase project khule Project URL + anon public key niche bosalei
-     registration data backend-e jabe. Key na thakle localStorage + WhatsApp confirm.
+  /* ---- Registration autosave (free, no WhatsApp data capture) ----
+     Primary: FormSubmit (formsubmit.co) — no signup, registration auto-saves
+     to the owner inbox ieltsjournalbd@gmail.com. One-time: owner clicks
+     "Activate Form" in the FormSubmit email. Optional plug-ins below:
+     Supabase (insert-only RLS) / Web3Forms access key. Failed sends queue in
+     localStorage and auto-retry on next visit / back online.
      Service-role key ekhane KOKHONO bosaba na. */
-  var IJ_BACKEND={SUPABASE_URL:'',SUPABASE_ANON_KEY:'',TABLE:'registrations',OWNER_WHATSAPP:'8801987159563'};
-  function ijBackendReady(){return !!(IJ_BACKEND.SUPABASE_URL&&IJ_BACKEND.SUPABASE_ANON_KEY);}
-  function ijSendToBackend(p){
-    if(!ijBackendReady())return Promise.resolve('local');
+  var IJ_BACKEND={FORMSUBMIT_EMAIL:'ieltsjournalbd@gmail.com',WEB3FORMS_KEY:'',
+                  SUPABASE_URL:'',SUPABASE_ANON_KEY:'',TABLE:'registrations'};
+  var QUEUE_KEY='ij_reg_queue_v1';
+  function queue(){try{return JSON.parse(localStorage.getItem(QUEUE_KEY)||'[]');}catch(e){return[];}}
+  function setQueue(q){try{localStorage.setItem(QUEUE_KEY,JSON.stringify(q));}catch(e){}}
+  function ijSendFormSubmit(p){
+    var fd=new URLSearchParams();
+    fd.set('_subject','New Registration — IELTS Journal');
+    fd.set('_template','table');fd.set('_captcha','false');fd.set('_honey','');
+    fd.set('name',p.name);fd.set('phone',p.phone||'');fd.set('email',p.email||'');
+    fd.set('target_band',p.target_band||'');fd.set('source',p.source||'website-register');
+    fd.set('registered_at',p.created_at||'');
+    return fetch('https://formsubmit.co/ajax/'+IJ_BACKEND.FORMSUBMIT_EMAIL,{
+      method:'POST',headers:{'Accept':'application/json'},body:fd
+    }).then(function(r){return r.json().catch(function(){return{};}).then(function(j){
+      return (r.ok&&String(j.success)==='true')?'saved':'queued';});})
+      .catch(function(){return 'queued';});
+  }
+  function ijSendWeb3(p){
+    if(!IJ_BACKEND.WEB3FORMS_KEY)return Promise.resolve('skip');
+    return fetch('https://api.web3forms.com/submit',{method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({access_key:IJ_BACKEND.WEB3FORMS_KEY,
+        subject:'New Registration — IELTS Journal',name:p.name,phone:p.phone||'',
+        email:p.email||'',target_band:p.target_band||'',source:p.source||''})
+    }).then(function(r){return r.ok?'saved':'queued';}).catch(function(){return 'queued';});
+  }
+  function ijSendSupabase(p){
+    if(!(IJ_BACKEND.SUPABASE_URL&&IJ_BACKEND.SUPABASE_ANON_KEY))return Promise.resolve('skip');
     return fetch(IJ_BACKEND.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/'+IJ_BACKEND.TABLE,{
       method:'POST',
       headers:{'apikey':IJ_BACKEND.SUPABASE_ANON_KEY,'Authorization':'Bearer '+IJ_BACKEND.SUPABASE_ANON_KEY,
                'Content-Type':'application/json','Prefer':'return=minimal'},
       body:JSON.stringify({full_name:p.name,phone:p.phone||null,email:p.email||null,
         target_band:parseFloat(p.target_band)||null,consent:true,source:p.source})
-    }).then(function(r){return r.ok?'backend':'local';}).catch(function(){return 'local';});
+    }).then(function(r){return r.ok?'saved':'queued';}).catch(function(){return 'queued';});
   }
+  function ijAutosave(p){
+    return Promise.all([ijSendFormSubmit(p),ijSendWeb3(p),ijSendSupabase(p)])
+      .then(function(rs){
+        if(rs.indexOf('saved')>=0)return 'saved';
+        var q=queue();q.push(p);setQueue(q);return 'queued';
+      });
+  }
+  function ijFlushQueue(){
+    var q=queue();if(!q.length)return;
+    var p=q[0];
+    Promise.all([ijSendFormSubmit(p),ijSendWeb3(p),ijSendSupabase(p)]).then(function(rs){
+      if(rs.indexOf('saved')>=0){setQueue(queue().slice(1));ijFlushQueue();}
+    });
+  }
+  window.addEventListener('online',ijFlushQueue);
+  setTimeout(ijFlushQueue,2500);
   var KEY='ij_user_profile_v1';
   function profile(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
   function regLabel(){var p=profile();return p&&p.name?('👤 '+p.name.split(' ')[0]):'Register / Login';}
@@ -6887,8 +6957,8 @@ html{scroll-padding-top:74px}
     var tb=document.getElementById('ijReg_band');if(tb)tb.value=p.target_band||'7.0';
     var done=0;try{done=(JSON.parse(localStorage.getItem('ij_completed_29_tests')||'[]')||[]).length;}catch(e){}
     var st=document.getElementById('ijRegStatus');
-    if(st)st.textContent=p.name?('Registered: '+p.name+' · Target Band '+(p.target_band||'—')+' · '+done+' tests completed ei device-e. Progress ekhon ei browser-e save ache; account sync (Supabase) chalu hole shob device-e paba.')
-      :'Register korle tomar progress, target band ar study plan save thakbe. Guest hishebe practice ekdom free-i thakbe — registration badhyotamulok na.';
+    if(st)st.textContent=p.name?('Registered: '+p.name+' · Target Band '+(p.target_band||'—')+' · '+done+' tests completed ei device-e. Progress ei browser-e save ache.')
+      :'Register korle tomar progress, target band ar study plan automatically save hobe. Guest hishebe practice ekdom free-i thakbe — registration badhyotamulok na.';
     ov.classList.add('open');
   }
   function closeReg(){var ov=document.getElementById('ijRegOv');if(ov)ov.classList.remove('open');}
@@ -6903,13 +6973,12 @@ html{scroll-padding-top:74px}
       '<label>WhatsApp number</label><input id="ijReg_phone" autocomplete="tel" inputmode="tel" placeholder="+8801XXXXXXXXX">'+
       '<label>Email</label><input id="ijReg_email" type="email" autocomplete="email" placeholder="you@example.com">'+
       '<label>Target Band</label><select id="ijReg_band"><option>6.0</option><option>6.5</option><option selected>7.0</option><option>7.5</option><option>8.0</option><option>8.5</option></select>'+
-      '<label class="ij-consent"><input type="checkbox" id="ijReg_consent"><span>Ami IELTS Journal-ke amar naam, WhatsApp number, email ar practice progress save korte ebong course/study update pathate sommoti dichchi. Registration confirm korte chaile WhatsApp-e amar tothyo pathate parbo. Jekono shomoy data delete chaite parbo.</span></label>'+
-      '<button type="button" class="ij-reg-go" id="ijRegSave">Save my profile</button>'+
+      '<label class="ij-consent"><input type="checkbox" id="ijReg_consent"><span>Ami IELTS Journal-ke amar naam, WhatsApp number, email ar practice progress save korte ebong course/study update pathate sommoti dichchi. Jekono shomoy data delete chaite parbo.</span></label>'+
+      '<button type="button" class="ij-reg-go" id="ijRegSave">Register</button>'+
       '<div id="ijRegDone" style="display:none;margin-top:14px;padding:14px;border:1px solid rgba(46,196,182,.45);border-radius:14px;background:rgba(46,196,182,.08)">'+
       '<p id="ijRegDoneTxt" style="margin:0 0 10px;line-height:1.6"></p>'+
-      '<a id="ijRegWa" target="_blank" rel="noopener" style="display:block;text-align:center;padding:12px;border-radius:12px;background:#25D366;color:#06281a;font-weight:800;text-decoration:none">WhatsApp-e confirm korun</a>'+
-      '<button type="button" id="ijRegLater" style="width:100%;margin-top:8px;padding:10px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,.25);color:inherit;cursor:pointer">Pore korbo — practice shuru kori</button></div>'+
-      '<p class="ij-note">Profile ei device-e save hobe. WhatsApp-e confirm korle tomar registration teacher-er kache pouche jabe. Backend sync chalu hole ek-i form diye shob device-e progress paba. Password ekhane neya hocche na.</p></div>';
+      '<button type="button" id="ijRegLater" class="ij-reg-go" style="width:100%">Start Practising</button></div>'+
+      '<p class="ij-note">Register korlei tomar tothyo automatically save hoye jabe — kichu pathate hobe na. Progress ei device-eo save thakbe. Password ekhane neya hocche na.</p></div>';
     document.body.appendChild(ov);
     ov.addEventListener('click',function(e){if(e.target===ov)closeReg();});
     ov.querySelector('.ij-reg-x').addEventListener('click',closeReg);
@@ -6924,16 +6993,17 @@ html{scroll-padding-top:74px}
              consent:true,created_at:new Date().toISOString(),source:'website-register-v1'};
       try{localStorage.setItem(KEY,JSON.stringify(p));}catch(e){}
       refreshRegBtns();
-      var msg='New Registration — IELTS Journal\nName: '+p.name+'\nWhatsApp: '+(p.phone||'-')+
-              '\nEmail: '+(p.email||'-')+'\nTarget Band: '+p.target_band;
-      var wa=document.getElementById('ijRegWa');
-      if(wa)wa.href='https://wa.me/'+IJ_BACKEND.OWNER_WHATSAPP+'?text='+encodeURIComponent(msg);
       var doneBox=document.getElementById('ijRegDone');
       var doneTxt=document.getElementById('ijRegDoneTxt');
-      if(doneTxt)doneTxt.textContent='Dhonnobad '+name.split(' ')[0]+'! Profile save hoyeche. Registration ta teacher-er kache pouchate niche WhatsApp-e confirm korun — ek click-ei message ready thakbe, shudhu send chaplei hobe.';
+      var saveBtn=document.getElementById('ijRegSave');
+      if(saveBtn){saveBtn.disabled=true;saveBtn.textContent='Saving...';}
+      if(doneTxt)doneTxt.textContent='Dhonnobad '+name.split(' ')[0]+'! Registration save hocche...';
       if(doneBox){doneBox.style.display='block';doneBox.scrollIntoView({behavior:'smooth',block:'nearest'});}
-      ijSendToBackend(p).then(function(where){
-        if(where==='backend'&&doneTxt)doneTxt.textContent='Dhonnobad '+name.split(' ')[0]+'! Registration backend-e save hoyeche. Chaile WhatsApp-eo confirm korte paro.';
+      ijAutosave(p).then(function(where){
+        if(saveBtn){saveBtn.disabled=false;saveBtn.textContent='Register';}
+        if(doneTxt)doneTxt.textContent=where==='saved'
+          ?'Dhonnobad '+name.split(' ')[0]+'! Registration automatically save hoye geche. Ekhon practice shuru koro — progress-o save thakbe.'
+          :'Dhonnobad '+name.split(' ')[0]+'! Profile ei device-e save hoyeche, registration sync queue-te ache — internet pelei automatically save hoye jabe.';
       });
     });
   }
@@ -6954,7 +7024,7 @@ html{scroll-padding-top:74px}
     var hero=document.querySelector('.hero-actions');
     if(hero&&!hero.querySelector('.btn-register')){
       var b3=document.createElement('button');b3.type='button';b3.className='btn-register btn-register-hero';
-      b3.textContent='Register free — progress save koro';
+      b3.textContent='Register Free';
       b3.addEventListener('click',openReg);hero.insertBefore(b3,hero.firstChild);
     }
     refreshRegBtns();
@@ -7004,7 +7074,7 @@ html{scroll-padding-top:74px}
     '<p style="color:var(--text-muted);max-width:760px;line-height:1.65;margin:0">Signup charai shob practice free. Register korle progress save hobe. Bangla explanation shoho prottek answer-er why — ar lagle teacher-er one-to-one guidance.</p>'+
     '<div class="ij-bento">'+
       '<div class="ij-cell wide"><div class="ij-num">817</div><h4>Tests &amp; drills, ekdom free</h4><p>97 full tests + 720 drills, 8,880 questions. Kono test signup-er pichone lukano na.</p></div>'+
-      '<div class="ij-cell teal"><div class="ij-num">14 × 50</div><h4>Reading question types</h4><p>Durbol type dhore dhore practice — TFNG, Headings, Matching shoho.</p></div>'+
+      '<div class="ij-cell teal"><div class="ij-num">14 × 50</div><h4>Reading question types</h4><p>Ek folder-ei 14 type — durbol type dhore dhore practice, TFNG, Headings, Matching shoho.</p></div>'+
       '<div class="ij-cell"><div class="ij-num">98</div><h4>Writing questions</h4><p>Task 1 + Task 2, full-screen exam page, timer shoho.</p></div>'+
       '<div class="ij-cell teal"><div class="ij-num">Why?</div><h4>Prottek answer-er karon</h4><p>Submit-er por passage-e evidence line highlight + keno thik/bhul — ek-i page-e.</p></div>'+
       '<div class="ij-cell"><div class="ij-num">Band</div><h4>Calculator + descriptors</h4><p>Overall band ber koro, descriptor dekhe bujho ki lagbe next band-e.</p></div>'+
@@ -7036,5 +7106,106 @@ html{scroll-padding-top:74px}
 })();
 </script>
 
+<style id="round2-polish-2026-12-16">
+/* Round 2: premium standard UI, no overlap, no text outside buttons */
+*,*::before,*::after{box-sizing:border-box}
+button,a.btn,.btn-primary,.btn-register,.fp-chip,.fp-subcat,.ij-lib-chips button,.ij-lib-chips a{
+  max-width:100%;white-space:normal;overflow-wrap:break-word;text-align:center;
+  line-height:1.25}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--teal,#2EC4B6);outline-offset:2px}
+.btn-register{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:40px;padding:9px 18px;border-radius:999px;font-weight:700;font-size:14px;
+  letter-spacing:.01em;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.btn-register:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn-register:active{transform:translateY(0)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-actions .btn-register-hero{min-height:48px;padding:12px 26px;font-size:15.5px}
+@media(max-width:640px){.hero-actions>*{flex:1 1 100%}}
+/* folder cards: equal, aligned, nothing spills */
+.f-grid.ip-grid{align-items:stretch}
+.folder.ip-card{display:flex;width:100%;height:100%;text-align:left}
+.folder .f-body{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0}
+.folder h3,.folder p{overflow-wrap:break-word}
+.folder .f-open{margin-top:auto;display:inline-flex;align-items:center;gap:6px}
+.ij-group-head{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:26px 0 4px}
+.ij-lib-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.ij-lib-chips button,.ij-lib-chips a{display:inline-flex;align-items:center;min-height:38px;
+  padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:650;text-decoration:none;
+  transition:transform .15s ease,filter .15s ease}
+.ij-lib-chips button:hover,.ij-lib-chips a:hover{transform:translateY(-1px);filter:brightness(1.1)}
+/* Reading Drills subcategory chips */
+.fp-subcats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.fp-subcat{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:8px 15px;
+  border-radius:999px;border:1px solid rgba(139,123,255,.45);background:rgba(139,123,255,.10);
+  color:inherit;font-size:13.5px;font-weight:650;cursor:pointer;
+  transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.fp-subcat b{font-size:12px;opacity:.75;font-weight:800}
+.fp-subcat:hover{transform:translateY(-1px);background:rgba(139,123,255,.2)}
+.fp-subcat.on{background:var(--violet,#8B7BFF);border-color:var(--violet,#8B7BFF);color:#fff}
+.fp-toolbar{flex-wrap:wrap;gap:10px}
+.fp-search{flex:1 1 220px;min-width:0}
+.fp-search input{width:100%;min-width:0}
+.fp-chips{display:flex;flex-wrap:wrap;gap:8px}
+.fp-chip{min-height:38px;padding:8px 16px;border-radius:999px;font-weight:650}
+.fp-sort{max-width:100%;min-height:38px;border-radius:12px;padding:8px 12px}
+/* test cards inside folder */
+.fp-grid{align-items:stretch}
+.fp-grid .card{display:flex;flex-direction:column;height:100%}
+.fp-grid .card button{margin-top:auto}
+/* registration dialog */
+.ij-reg{max-width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;
+  border-radius:22px}
+.ij-reg input,.ij-reg select{width:100%;min-height:46px;border-radius:12px;padding:11px 14px;font-size:16px}
+.ij-reg-go{display:inline-flex;align-items:center;justify-content:center;width:100%;
+  min-height:48px;padding:12px 20px;border-radius:14px;font-weight:800;font-size:15px;
+  transition:transform .15s ease,filter .15s ease}
+.ij-reg-go:hover{filter:brightness(1.07)}
+.ij-reg-go:disabled{opacity:.65;cursor:wait}
+/* compare table never pushes page sideways */
+.ij-compare{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ij-compare table{min-width:520px;width:100%}
+.ij-bento{gap:14px}
+.ij-cell{border-radius:20px;overflow-wrap:break-word}
+.ij-steps{gap:14px}
+/* course + skill cards */
+.prog-card,.course-card{overflow-wrap:break-word}
+.enroll-btn,.btn-enroll{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:11px 20px;border-radius:14px;font-weight:800}
+/* header never overlaps */
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links>*{flex:0 0 auto}
+img,video{max-width:100%}
+@media(max-width:640px){
+  .fp-subcats{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .fp-subcats::-webkit-scrollbar{display:none}
+  .fp-subcat{flex:0 0 auto}
+  .ij-lib-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .ij-lib-chips::-webkit-scrollbar{display:none}
+  .ij-lib-chips>*{flex:0 0 auto}
+  .btn-register{min-height:38px;padding:8px 14px;font-size:13px}
+}
+
+/* round2 fix: hero register blob + duplicate header register */
+.subnav .btn-register{display:none!important}
+.hero-actions{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))!important;grid-auto-rows:auto!important}
+.hero-actions>*{height:auto!important;min-height:54px!important}
+.hero-actions .btn-register-hero{border-radius:17px;width:100%}
+@media(max-width:640px){.hero-actions{grid-template-columns:1fr 1fr!important}
+ .hero-actions>*:last-child{grid-column:1/-1;width:100%!important}}
+
+/* round2 fix2: hero 3-col, card topic wrapping */
+.hero-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:980px}
+.hero-actions>*{grid-column:auto!important;width:100%!important}
+.parts li:has(>span:only-child){grid-template-columns:1fr}
+.parts li span{overflow-wrap:break-word;min-width:0}
+.card .acts{display:flex;gap:10px;align-items:stretch;margin-top:auto}
+.card .btn-launch{flex:1 1 auto;min-height:48px}
+.card .btn-newtab{flex:0 0 48px;min-height:48px}
+@media(max-width:760px){.hero-actions{grid-template-columns:1fr 1fr!important}
+ .hero-actions>*:last-child{grid-column:1/-1!important}}
+</style>
 </body>
 </html>
