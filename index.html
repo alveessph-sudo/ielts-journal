@@ -3,6 +3,35 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<script id="ij-reload-home-guard">
+(function(){
+ var OVERLAY={'ij-diagnostic':1,'ijdiag':1,'check-your-level':1,'ij-check-level':1,'ij-os':1,'ijsearch':1,'ij-today':1,'ij-plan':1,'ijplan-root':1,'ij-mistakes':1,'ijmist-root':1,'ij-writing-loop':1,'ijwrite-root':1,'ij-speaking-loop':1,'ijspeak-root':1,'ij-mock':1,'ijmock-root':1,'band-samples':1};
+ var navType='';
+ try{var e=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(e)navType=e.type;}catch(err){}
+ if(!navType&&performance.navigation&&performance.navigation.type===1)navType='reload';
+ var h=(location.hash||'').slice(1);
+ var flag=false;try{flag=sessionStorage.getItem('ij_page_open')==='1';}catch(err){}
+ if(navType==='reload'&&(OVERLAY[h]||flag)){
+  window.__ijReloadHome=true;
+  try{history.scrollRestoration='manual';}catch(err){}
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(err){}
+  try{sessionStorage.removeItem('ij_page_open');}catch(err){}
+  function clean(){
+   var d=document.getElementById('ij-diagnostic');if(d){d.open=false;d.classList.remove('ij-page-open');}
+   var p=document.getElementById('ij-os-body');if(p){p.hidden=true;p.classList.remove('ij-page-open');}
+   var s=document.getElementById('band-samples');if(s)s.classList.remove('ij-samples-open');
+   if(document.body){document.body.classList.remove('ij-page-lock');document.body.style.overflow='';}
+   var t=document.getElementById('ij-plan-toggle');if(t)t.setAttribute('aria-expanded','false');
+   var pill=document.getElementById('ij-plan-pill');if(pill)pill.textContent='Open';
+   window.scrollTo(0,0);
+  }
+  document.addEventListener('DOMContentLoaded',clean);
+  window.addEventListener('pageshow',function(){clean();});
+  window.addEventListener('load',function(){window.scrollTo(0,0);});
+ }
+})();
+</script>
+
 <title>IELTS Journal — Free IELTS Practice Tests, Writing &amp; Study Hub | Ashraful Islam</title>
 <meta name="description" content="817 free IELTS tests &amp; drills (8,880 questions) with exam timer and auto-marking, 218 Writing questions, Speaking/Vocabulary/Grammar practice, 15 free study materials, band calculators and one-to-one IELTS courses by Ashraful Islam." />
 <meta name="author" content="Ashraful Islam" />
@@ -12543,7 +12572,8 @@ body.ij-page-lock{overflow:hidden!important}
 (function(){
  var planBody=document.getElementById('ij-os-body'),diag=document.getElementById('ij-diagnostic');
  var pushed={plan:false,diagnostic:false};
- function lock(){document.body.classList.toggle('ij-page-lock',!!document.querySelector('.ij-page-open'));}
+ function lock(){var on=!!document.querySelector('.ij-page-open');document.body.classList.toggle('ij-page-lock',on);try{if(on)sessionStorage.setItem('ij_page_open','1');else sessionStorage.removeItem('ij_page_open');}catch(e){}}
+ function clearHash(list){var h=(location.hash||'').slice(1);if(list.indexOf(h)>-1){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}}
  function openPlan(target,push){
    if(window.__ijOpenPlan)window.__ijOpenPlan();
    if(planBody){planBody.hidden=false;planBody.classList.add('ij-page-open');planBody.scrollTop=0;}
@@ -12553,14 +12583,14 @@ body.ij-page-lock{overflow:hidden!important}
  }
  function closePlan(){if(planBody){planBody.classList.remove('ij-page-open');planBody.hidden=true;}
    var btn=document.getElementById('ij-plan-toggle');if(btn)btn.setAttribute('aria-expanded','false');
-   var pill=document.getElementById('ij-plan-pill');if(pill)pill.textContent='Open';pushed.plan=false;lock();}
+   var pill=document.getElementById('ij-plan-pill');if(pill)pill.textContent='Open';pushed.plan=false;clearHash(['ij-os','ijsearch','ij-today','ij-plan','ij-mistakes','ij-writing-loop','ij-speaking-loop','ij-mock']);lock();}
  function openDiag(push){
    if(!diag)return;diag.open=true;diag.classList.add('ij-page-open');
    var b=diag.querySelector('.ij-os-body');if(b)b.scrollTop=0;
    if(push&&!pushed.diagnostic){try{history.pushState({ijPage:'diagnostic'},'', '#ij-diagnostic');pushed.diagnostic=true;}catch(e){}}
    lock();
  }
- function closeDiag(){if(diag){diag.classList.remove('ij-page-open');diag.open=false;}pushed.diagnostic=false;lock();}
+ function closeDiag(){if(diag){diag.classList.remove('ij-page-open');diag.open=false;}pushed.diagnostic=false;clearHash(['ij-diagnostic','ijdiag']);lock();}
  window.__ijOpenDiagnostic=function(){openDiag(true);};
  window.__ijOpenDiagnosticOrPlan=function(){openDiag(true);};
  window.__ijOpenPlanPage=function(t){openPlan(t,true);};
@@ -12671,7 +12701,7 @@ function openSamples(band){var el=document.getElementById('band-samples');if(!el
  el.classList.add('ij-samples-open');document.body.style.overflow='hidden';
  if(band){var t=el.querySelector('[data-band="'+band+'"],.bs-tab[data-band="'+band+'"]');if(t)t.click();}
  el.scrollTop=0;}
-function closeSamples(){var el=document.getElementById('band-samples');if(el)el.classList.remove('ij-samples-open');document.body.style.overflow='';}
+function closeSamples(){var el=document.getElementById('band-samples');if(el)el.classList.remove('ij-samples-open');document.body.style.overflow='';try{sessionStorage.removeItem('ij_page_open');}catch(e){}if(location.hash==='#band-samples'&&!window.__ijSamplesBack){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}}
 window.__ijOpenSamples=openSamples;window.__ijCloseSamples=closeSamples;
 document.addEventListener('click',function(e){
  var a=e.target.closest&&e.target.closest('a[href="#band-samples"]');
@@ -12698,6 +12728,98 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  if(!a||a.getAttribute('href')==='#band-samples')return;var id=a.getAttribute('href').slice(1);
  var t=document.getElementById(id);if(!t)return;
  setTimeout(function(){var top=t.getBoundingClientRect().top;if(top<56||top>110)window.scrollBy(0,top-72);},380);});
+})();
+</script>
+
+<style id="ij-animated-buttons-2026">
+/* ===== Animated premium buttons — joss UI, mobile-light ===== */
+.btn-register,.hero-actions>a,.ij-plan-toggle,.ij-hq,.ijcl-btn--primary,.ijtoday-cta,.sk-btn,.prog .enroll .go{
+  position:relative;isolation:isolate;overflow:hidden;
+  transition:transform .28s cubic-bezier(.22,.9,.28,1),box-shadow .28s ease,filter .28s ease;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn-register::before,.hero-actions>a::before,.ijcl-btn--primary::before,.ijtoday-cta::before,.sk-btn::before,.prog .enroll .go::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(110deg,transparent 0%,rgba(255,255,255,.22) 38%,rgba(255,255,255,.05) 52%,transparent 68%);
+  background-size:220% 100%;background-position:120% 0;opacity:.0;
+  transition:opacity .3s ease}
+.btn-register::after,.hero-actions>a::after,.ij-plan-toggle::after,.ij-hq::after,.ijcl-btn--primary::after,.ijtoday-cta::after,.sk-btn::after,.prog .enroll .go::after{
+  content:"";position:absolute;top:-60%;bottom:-60%;left:-30%;width:38%;z-index:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);
+  transform:translateX(-160%) skewX(-18deg)}
+/* auto shine sweep — transform only (GPU), staggered */
+.btn-register::after{animation:ijBtnShine 4.6s ease-in-out infinite}
+.hero-actions>a:nth-child(1)::after{animation:ijBtnShine 5.2s ease-in-out .4s infinite}
+.hero-actions>a:nth-child(2)::after{animation:ijBtnShine 5.2s ease-in-out 1.1s infinite}
+.hero-actions>a:nth-child(3)::after{animation:ijBtnShine 5.2s ease-in-out 1.8s infinite}
+.hero-actions>a:nth-child(4)::after{animation:ijBtnShine 5.2s ease-in-out 2.5s infinite}
+.ij-plan-toggle::after{animation:ijBtnShine 6s ease-in-out 1.4s infinite}
+.ij-hq-level::after{animation:ijBtnShine 5.6s ease-in-out .8s infinite}
+.ijcl-btn--primary::after{animation:ijBtnShine 5s ease-in-out .6s infinite}
+@keyframes ijBtnShine{0%,72%{transform:translateX(-160%) skewX(-18deg)}88%,100%{transform:translateX(420%) skewX(-18deg)}}
+/* gradient flow on hover/focus */
+.btn-register:hover::before,.hero-actions>a:hover::before,.ijcl-btn--primary:hover::before,.ijtoday-cta:hover::before,.sk-btn:hover::before,.prog .enroll:hover .go::before,
+.btn-register:focus-visible::before,.hero-actions>a:focus-visible::before{opacity:1;animation:ijBtnFlow 1.6s ease infinite}
+@keyframes ijBtnFlow{0%{background-position:120% 0}100%{background-position:-120% 0}}
+/* hover lift + glow */
+.btn-register:hover,.hero-actions>a:hover,.ij-hq:hover,.ijcl-btn--primary:hover,.ijtoday-cta:hover,.sk-btn:hover{
+  transform:translateY(-2px) scale(1.012);filter:brightness(1.06)}
+.btn-register:hover{box-shadow:0 10px 28px rgba(46,196,182,.42),0 0 0 1px rgba(46,196,182,.35)}
+.hero-actions>a:hover{box-shadow:0 14px 34px rgba(108,60,233,.38)}
+.ij-plan-toggle:hover{transform:translateY(-1px);box-shadow:0 18px 44px rgba(108,60,233,.34)}
+.prog .enroll:hover .go{transform:translateY(-1px) scale(1.015);filter:brightness(1.07);box-shadow:0 10px 26px rgba(46,196,182,.35)}
+/* press */
+.btn-register:active,.hero-actions>a:active,.ij-plan-toggle:active,.ij-hq:active,.ijcl-btn--primary:active,.ijtoday-cta:active,.sk-btn:active,.prog .enroll:active .go{
+  transform:translateY(0) scale(.965);transition-duration:.09s}
+/* icon motion */
+.btn-register svg,.hero-actions>a svg.ic,.sk-btn svg,.prog .enroll .go svg.ic{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.btn-register:hover svg,.hero-actions>a:hover svg.ic{transform:translateY(-1px) scale(1.14) rotate(-4deg)}
+.prog .enroll:hover .go svg.ic{transform:scale(1.15) rotate(6deg)}
+.ij-plan-ic{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.ij-plan-toggle:hover .ij-plan-ic{transform:rotate(24deg) scale(1.08)}
+.ij-plan-pill{background-size:200% 100%!important;animation:ijPillFlow 3.4s ease infinite}
+@keyframes ijPillFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.ij-plan-chev{animation:ijChevBounce 2.2s ease-in-out infinite}
+.ij-plan-toggle[aria-expanded="true"] .ij-plan-chev{animation:none}
+@keyframes ijChevBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+/* Check Your Level orb pulse ring */
+.ij-hq-orb{position:relative}
+.ij-hq-orb::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(46,196,182,.55);animation:ijOrbPulse 2.4s ease-out infinite;pointer-events:none}
+@keyframes ijOrbPulse{0%{transform:scale(.72);opacity:.9}70%,100%{transform:scale(1.28);opacity:0}}
+/* ripple (JS) */
+.ij-ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(255,255,255,.55) 0%,rgba(255,255,255,.18) 55%,transparent 70%);
+  transform:translate(-50%,-50%) scale(0);animation:ijRipple .62s ease-out forwards}
+@keyframes ijRipple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+/* focus */
+.btn-register:focus-visible,.hero-actions>a:focus-visible,.ij-plan-toggle:focus-visible,.ij-hq:focus-visible,.ijcl-btn--primary:focus-visible,.sk-btn:focus-visible{
+  outline:2px solid #2EC4B6;outline-offset:3px}
+/* mobile: lighter — no hover glow cost, shorter shine, no pill flow repaint */
+@media(max-width:760px){
+  .btn-register:hover,.hero-actions>a:hover,.ij-hq:hover,.ij-plan-toggle:hover{transform:none;box-shadow:none}
+  .ij-plan-pill{animation:none}
+  .ij-plan-chev{animation-duration:3s}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn-register,.hero-actions>a,.ij-plan-toggle,.ij-hq,.ijcl-btn--primary,.ijtoday-cta,.sk-btn,.prog .enroll .go,
+  .btn-register::after,.hero-actions>a::after,.ij-plan-toggle::after,.ij-hq::after,.ijcl-btn--primary::after,
+  .ij-plan-pill,.ij-plan-chev,.ij-hq-orb::after,.ij-ripple{animation:none!important;transition:none!important}
+  .btn-register:hover,.hero-actions>a:hover,.ij-plan-toggle:hover,.ij-hq:hover{transform:none}
+}
+</style>
+<script id="ij-animated-buttons-js">
+(function(){
+  if(window.__ijAnimBtns)return;window.__ijAnimBtns=1;
+  var reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  if(reduce)return;
+  var SEL='.btn-register,.hero-actions>a,.ij-plan-toggle,.ij-hq,.ijcl-btn--primary,.ijtoday-cta,.sk-btn,.prog .enroll .go';
+  document.addEventListener('pointerdown',function(e){
+    var t=e.target.closest&&e.target.closest(SEL);if(!t)return;
+    var r=t.getBoundingClientRect();if(!r.width)return;
+    var d=Math.max(r.width,r.height)*2.1,s=document.createElement('span');
+    s.className='ij-ripple';s.style.width=s.style.height=d+'px';
+    s.style.left=(e.clientX-r.left)+'px';s.style.top=(e.clientY-r.top)+'px';
+    t.appendChild(s);setTimeout(function(){s.remove();},680);
+  },{passive:true});
 })();
 </script>
 </body>
