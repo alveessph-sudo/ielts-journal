@@ -1643,6 +1643,19 @@ footer{padding-bottom:6.5rem}
 /* Writing recent chart svg fit */
 .wx-qtable svg{max-width:100%;height:auto;display:block}
 </style>
+<style id="hero-headline-premium">
+.hero-grid h1{font-size:clamp(2.6rem,6.2vw,4.9rem);line-height:1.04;letter-spacing:-.035em;font-weight:800;max-width:11.5em;margin:.2rem 0 1.3rem;text-wrap:balance}
+.hero-grid h1 .hw{display:inline-block;color:#fff;-webkit-text-fill-color:#fff;background:none;opacity:0;transform:translateY(.45em) rotate(1.2deg);filter:blur(6px);animation:hwIn .85s cubic-bezier(.22,.9,.28,1) forwards;animation-delay:calc(var(--i)*.11s)}
+.hero-grid h1 .hw-grad{-webkit-text-fill-color:transparent;background:linear-gradient(92deg,#8B7BFF,#5E8BFF 45%,#2EC4B6);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hwIn .85s cubic-bezier(.22,.9,.28,1) forwards,hwShine 5s ease-in-out 1.2s infinite;animation-delay:calc(var(--i)*.11s),1.2s;filter:drop-shadow(0 0 22px rgba(94,139,255,.35))}
+.hero-grid h1 .hw-warm{-webkit-text-fill-color:transparent;background:linear-gradient(92deg,#FFB703,#FF5D8F);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 20px rgba(255,93,143,.30))}
+.hero-grid h1 .hw-under{position:relative;white-space:nowrap}
+.hero-grid h1 .hw-under::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:99px;background:linear-gradient(92deg,#FFB703,#FF5D8F,#8B7BFF);transform:scaleX(0);transform-origin:left;animation:hwLine .9s cubic-bezier(.22,.9,.28,1) .95s forwards;box-shadow:0 4px 18px rgba(255,93,143,.45)}
+@keyframes hwIn{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes hwShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes hwLine{to{transform:scaleX(1)}}
+@media(max-width:720px){.hero-grid h1{font-size:clamp(2.35rem,11.5vw,3.1rem);line-height:1.07;max-width:100%}}
+@media(prefers-reduced-motion:reduce){.hero-grid h1 .hw{opacity:1;transform:none;filter:none;animation:none}.hero-grid h1 .hw-under::after{transform:scaleX(1);animation:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1683,7 +1696,7 @@ footer{padding-bottom:6.5rem}
   <div>
    <img class="ij-logo ij-logo-hero" src="" alt="IELTS Journal" width="280" height="64" draggable="false">
    <p class="hero-badge">Official website of IELTS Journal</p>
-   <h1>Simple, visual and practical IELTS preparation.</h1>
+   <h1 aria-label="Simple, visual and practical IELTS preparation."><span class="hw" style="--i:0">Simple,</span> <span class="hw hw-grad" style="--i:1">visual</span> <span class="hw" style="--i:2">and</span> <span class="hw hw-grad" style="--i:3">practical</span> <span class="hw hw-warm hw-under" style="--i:4">IELTS</span> <span class="hw" style="--i:5">preparation.</span></h1>
    <div class="motive"><b>Our motive</b><p class="bn">হাজারো বাংলাদেশি শিক্ষার্থীর স্বপ্ন আটকে যায় শুধু একটা ব্যান্ড স্কোরের জন্য। <strong>IELTS Journal</strong>-এর motive সেই বাধাটাই ভাঙা — কঠিন IELTS-কে সহজ করে, প্রতিটা শিক্ষার্থীকে তার স্বপ্নের দরজা পর্যন্ত পৌঁছে দেওয়া।</p></div>
    <p class="hero-desc bn"><span class="hero-box-label">Welcome</span><strong>IELTS Journal</strong>-এর অফিশিয়াল ওয়েবসাইটে স্বাগতম। এখানে <strong>সম্পূর্ণ ফ্রি</strong> পাবেন <strong>৮১৭টি টেস্ট ও ড্রিল</strong> (৩৫ Listening, ১২ Recent Questions, ৫০ Reading Practice, ৭২০ drills), <strong>২১৮টি Writing প্রশ্ন</strong> full-screen exam page-এ, ফ্রি Study Materials, ৬০ দিনের রুটিন আর <strong>One-to-One প্রাইভেট কোর্স (30% OFF)</strong> — Speaking, Vocabulary ও Grammar practice সহ সবকিছু এক জায়গায়।</p>
    <div class="actions hero-actions">
@@ -1712,7 +1725,7 @@ footer{padding-bottom:6.5rem}
     <blockquote class="quote"><p class="hero-bn">IELTS কোনো রকেট সাইন্স নয়!</p></blockquote>
     <p class="lead owner-lead">I am <strong>Ashraful Islam</strong>, an IELTS teacher and the founder of <strong>IELTS Journal</strong>. I have taught more than <strong>350 students</strong>, working with each learner individually through one-to-one instruction.</p>
     <p class="lead sm owner-lead">My teaching method is <strong>Analytical Learning</strong> with <strong>Bangla Logic</strong>: instead of memorising answers, students learn how each question works, why an answer is correct, and how to apply the same logic under exam conditions. Every lesson is built around the student's current level, target band, and weakest skills.</p>
-    <p class="lead sm owner-lead">Based in <strong>Cumilla, Bangladesh</strong>, I am currently completing a <strong>BSc in Electrical and Electronic Engineering (EEE)</strong>. IELTS Journal brings my teaching, practice tests, and study materials together in one place, so students can prepare with a clear plan and consistent guidance.</p>
+    <p class="lead sm owner-lead">Based in <strong>Cumilla, Bangladesh</strong>.</p>
     <ul class="owner-facts" aria-label="About Ashraful Islam">
      <li><b>350+</b><span>Students taught</span></li>
      <li><b>One-to-One</b><span>Personal instruction</span></li>
