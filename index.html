@@ -1890,7 +1890,44 @@ footer{padding-bottom:6.5rem}
  .tv-grid>*:last-child:nth-child(odd){width:100%}
  .wx-top button,.v-bar button{font-size:12px!important;padding:.45rem .45rem!important}
 }
-</style><style id="ij-skip-head">.ij-skip-link{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.ij-skip-link:focus,.ij-skip-link:focus-visible{position:fixed;top:8px;left:8px;width:auto;height:auto;margin:0;padding:12px 16px;clip-path:none;z-index:99999;background:#2EC4B6;color:#04121a;font-weight:800;border-radius:12px}</style></head>
+</style><style id="ij-skip-head">.ij-skip-link{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.ij-skip-link:focus,.ij-skip-link:focus-visible{position:fixed;top:8px;left:8px;width:auto;height:auto;margin:0;padding:12px 16px;clip-path:none;z-index:99999;background:#2EC4B6;color:#04121a;font-weight:800;border-radius:12px}</style><style id="ij-materials-button-perf-2026">
+/* Study Materials: one launcher on homepage, full-screen page on click */
+#study-materials{display:none!important}
+body.ij-materials-open{overflow:hidden!important}
+body.ij-materials-open #study-materials{display:block!important;position:fixed;inset:0;z-index:10120;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#070B1A,#05070F);padding:0 0 5rem;content-visibility:visible!important;contain-intrinsic-size:auto!important}
+body.ij-materials-open .bottom-nav,body.ij-materials-open #ijBottomNav{display:none!important}
+#matReader{z-index:10160!important}
+.ij-mat-launch-sec{padding-top:1rem;padding-bottom:1rem}
+.ij-mat-launch{width:100%;display:flex;align-items:center;gap:1rem;text-align:left;color:var(--text,#fff);background:linear-gradient(135deg,rgba(139,123,255,.24),rgba(46,196,182,.14) 55%,rgba(255,183,3,.12));border:1px solid rgba(139,123,255,.55);border-radius:22px;padding:1.05rem 1.15rem;cursor:pointer;box-shadow:0 22px 48px -30px rgba(139,123,255,.95);transition:transform .22s ease,border-color .22s ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ij-mat-launch:hover{transform:translateY(-2px);border-color:rgba(46,196,182,.8)}
+.ij-mat-launch:active{transform:scale(.99)}
+.ij-mat-launch-ico{flex:0 0 52px;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#8B7BFF,#2EC4B6);color:#fff}
+.ij-mat-launch-ico svg{width:26px;height:26px}
+.ij-mat-launch-txt{flex:1;min-width:0;display:block}
+.ij-mat-launch-txt small{display:block;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#2EC4B6}
+.ij-mat-launch-txt strong{display:block;font-size:clamp(1.25rem,4vw,1.7rem);line-height:1.15;margin:.12rem 0}
+.ij-mat-launch-txt em{display:block;font-style:normal;color:var(--text-muted,#b9c2d8);font-size:.9rem;line-height:1.45;overflow-wrap:break-word}
+.ij-mat-open-pill{flex:0 0 auto;background:linear-gradient(135deg,#2EC4B6,#FFB703);color:#071018;font-weight:900;border-radius:999px;padding:.72rem 1rem;min-height:48px;display:inline-flex;align-items:center}
+.ij-mat-backbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:.8rem;padding:.75rem 0;background:rgba(7,11,26,.94);border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:1rem}
+.ij-mat-back{min-height:48px;border-radius:999px;border:1px solid rgba(46,196,182,.65);background:rgba(46,196,182,.14);color:#fff;font-weight:800;padding:.65rem 1rem;cursor:pointer}
+.ij-mat-backbar span{font-weight:800}
+/* Load/jank diet: paint-heavy effects off or capped on mobile/coarse pointers */
+#practice-library,#routine-home,#band-calculators,#band-descriptors,#top-videos,#youtube-videos,#ij-faq,#enroll{content-visibility:auto;contain-intrinsic-size:auto 900px}
+@media(max-width:760px),(pointer:coarse){
+ body::before{animation:none!important;transform:none!important}
+ body::after{display:none!important}
+ *{will-change:auto!important}
+ header,.bottom-nav,#ijBottomNav{backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important}
+ .card,.skill,.prog,.mat-card,.ij-os-panel,.hero .motive,.hero .hero-desc,.ij-mat-launch{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 14px 34px -26px rgba(0,0,0,.9)!important}
+ .btn-register::before,.hero-actions>a::before,.ijcl-btn--primary::before,.ijtoday-cta::before,.sk-btn::before,.prog .enroll .go::before{animation:none!important}
+ .ijcl-orb,.ijcl-orb-ring{animation-duration:7s!important}
+ .ij-mat-launch{gap:.8rem;padding:1rem}
+ .ij-mat-launch-ico{flex-basis:46px;width:46px;height:46px}
+ .ij-mat-open-pill{padding:.65rem .8rem}
+}
+@media(max-width:380px){.ij-mat-launch-txt em{font-size:.84rem}.ij-mat-open-pill{font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){.ij-mat-launch{transition:none}}
+</style></head>
 <body>
 <a class="ij-skip-link" href="#main-content" onclick="event.preventDefault();var m=document.getElementById('main-content');if(m){m.focus();m.scrollIntoView();}">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -4623,6 +4660,7 @@ var panel=document.getElementById("ij-speaking-loop");if(panel)panel.addEventLis
 </section>
 
 
+<section class="section ij-mat-launch-sec" id="study-materials-home" aria-label="Study Materials"><div class="wrap"><button type="button" class="ij-mat-launch" id="ijMaterialsOpen" aria-haspopup="dialog" aria-controls="study-materials"><span class="ij-mat-launch-ico" aria-hidden="true"><svg class="ic"><use href="#i-book"/></svg></span><span class="ij-mat-launch-txt"><small>Free Study Materials</small><strong>Study Materials</strong><em>15 guides, handbooks &amp; recent questions — Reading, Listening, Writing, Speaking, Vocabulary, Grammar. Tap to open.</em></span><span class="ij-mat-open-pill">Open &rarr;</span></button></div></section>
 <section class="section" id="study-materials">
 <div class="wrap">
  <div class="sec-head"><div><span class="eyebrow">Free Study Materials</span><h2>Study Materials</h2><p>Reading, Listening, Writing, Speaking, Vocabulary ও Grammar-এর সম্পূর্ণ গাইড, হ্যান্ডবুক ও রিসেন্ট প্রশ্ন — সব এখন এই পেজেই পড়ুন, কোনো ডাউনলোড ছাড়াই। Tap any card to start reading.</p></div></div>
@@ -12822,5 +12860,35 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   },{passive:true});
 })();
 </script>
-</body>
+<script id="ij-materials-button-perf-js">
+(function(){'use strict';
+var sec=document.getElementById('study-materials'),openBtn=document.getElementById('ijMaterialsOpen');
+if(!sec||!openBtn)return;
+var wrap=sec.querySelector('.wrap');
+if(wrap&&!document.getElementById('ijMaterialsBack')){
+ var bar=document.createElement('div');bar.className='ij-mat-backbar';
+ bar.innerHTML='<button type="button" class="ij-mat-back" id="ijMaterialsBack">&larr; Back</button><span>Study Materials</span>';
+ wrap.insertBefore(bar,wrap.firstChild);
+}
+var back=document.getElementById('ijMaterialsBack'),lastFocus=null;
+function isOpen(){return document.body.classList.contains('ij-materials-open');}
+function open(push){if(isOpen())return;lastFocus=document.activeElement;document.body.classList.add('ij-materials-open');sec.setAttribute('role','dialog');sec.setAttribute('aria-modal','true');sec.scrollTop=0;if(push!==false&&location.hash!=='#study-materials'){try{history.pushState({ijMaterials:1},'','#study-materials');}catch(e){location.hash='study-materials';}}if(back)back.focus({preventScroll:true});}
+function close(fromHash){if(!isOpen())return;document.body.classList.remove('ij-materials-open');sec.removeAttribute('aria-modal');if(!fromHash&&location.hash==='#study-materials'){try{history.pushState({},'',location.pathname+location.search);}catch(e){}}if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});}
+openBtn.addEventListener('click',function(){open(true);});
+if(back)back.addEventListener('click',function(){close(false);});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#study-materials"]');if(a){e.preventDefault();open(true);}},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen()&&(!document.getElementById('matReader')||document.getElementById('matReader').hidden))close(false);});
+window.addEventListener('hashchange',function(){if(location.hash==='#study-materials')open(false);else close(true);});
+window.addEventListener('popstate',function(){if(location.hash==='#study-materials')open(false);else close(true);});
+/* Fresh deep link opens; reload returns clean homepage */
+var navType='';try{var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];navType=n?n.type:'';}catch(e){}
+if(location.hash==='#study-materials'){if(navType==='reload'){try{history.replaceState({},'',location.pathname+location.search);}catch(e){}window.scrollTo(0,0);}else open(false);}
+/* Pointer glow + heavy paint off on touch; defer non-critical image work */
+var coarse=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+if(coarse||window.innerWidth<=760){document.documentElement.classList.add('ij-perf-lite');var glow=document.querySelectorAll('[class*="pointer-glow"],[id*="pointerGlow"],[class*="cursor-glow"]');for(var i=0;i<glow.length;i++)glow[i].style.display='none';}
+function lazyImgs(){var imgs=document.querySelectorAll('img:not([loading])');for(var j=0;j<imgs.length;j++){if(imgs[j].closest('header'))continue;imgs[j].loading='lazy';imgs[j].decoding='async';}}
+if('requestIdleCallback' in window)requestIdleCallback(lazyImgs,{timeout:2000});else setTimeout(lazyImgs,800);
+window.__ijOpenMaterials=function(){open(true);};
+})();
+</script></body>
 </html>
