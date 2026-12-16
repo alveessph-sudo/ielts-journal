@@ -6897,7 +6897,7 @@ html{scroll-padding-top:74px}
 
   /* ---- Registration autosave (free, no WhatsApp data capture) ----
      Backends tried in order until one saves (no duplicate emails):
-     1) sendm8.com/f/<owner email> — zero-signup endpoint, JSON via
+     1) sendm8.com/f/er5ygbzg6a email> — zero-signup endpoint, JSON via
         Accept: application/json. NOTE: like every email-delivery service,
         sendm8 emails the owner ONCE to confirm the address before first
         delivery (anti-spam ownership check) — no account/key needed.
@@ -6909,7 +6909,7 @@ html{scroll-padding-top:74px}
      If none save yet: queue in localStorage, auto-retry online/next visit,
      plus a mailto fallback button in the dialog. Registration data is
      NEVER sent via WhatsApp. Service-role key ekhane KOKHONO bosaba na. */
-  var IJ_BACKEND={FORMSUBMIT_EMAIL:'ieltsjournalbd@gmail.com',WEB3FORMS_KEY:'',
+  var IJ_BACKEND={SENDM8_ENDPOINT:'https://sendm8.com/f/er5ygbzg6a',FORMSUBMIT_EMAIL:'ieltsjournalbd@gmail.com',WEB3FORMS_KEY:'',
                   SUPABASE_URL:'',SUPABASE_ANON_KEY:'',TABLE:'registrations'};
   var QUEUE_KEY='ij_reg_queue_v1';
   function queue(){try{return JSON.parse(localStorage.getItem(QUEUE_KEY)||'[]');}catch(e){return[];}}
@@ -6928,19 +6928,23 @@ html{scroll-padding-top:74px}
       .catch(function(){return 'queued';});
   }
   function ijSendSendm8(p){
-    var fd=new URLSearchParams();
-    fd.set('_subject','New Registration — IELTS Journal');
+    if(!IJ_BACKEND.SENDM8_ENDPOINT)return Promise.resolve('skip');
+    var fd=new FormData();
+    fd.set('_subject','New Registration \u2014 IELTS Journal');
     fd.set('_gotcha','');
-    fd.set('name',p.name);fd.set('phone',p.phone||'');fd.set('email',p.email||'');
-    fd.set('target_band',p.target_band||'');fd.set('source',p.source||'website-register');
+    fd.set('name',p.name||'');
+    fd.set('whatsapp',p.phone||'');
+    fd.set('phone',p.phone||'');
+    fd.set('email',p.email||'');
+    fd.set('target_band',p.target_band||'');
+    fd.set('course_interest',p.course_interest||'');
+    fd.set('source','IELTS Journal website');
+    fd.set('timestamp',p.created_at||new Date().toISOString());
     fd.set('registered_at',p.created_at||'');
-    return fetch('https://sendm8.com/f/'+IJ_BACKEND.FORMSUBMIT_EMAIL,{
+    return fetch(IJ_BACKEND.SENDM8_ENDPOINT,{
       method:'POST',headers:{'Accept':'application/json'},body:fd
-    }).then(function(r){
-      if(!r.ok)return 'queued';
-      return r.json().catch(function(){return{};}).then(function(j){
-        return (j&&(j.ok===true||j.success===true||j.status==='ok'||j.id))?'saved':'queued';});
-    }).catch(function(){return 'queued';});
+    }).then(function(r){return r.ok?'saved':'queued';})
+      .catch(function(){return 'queued';});
   }
   function ijSendWeb3(p){
     if(!IJ_BACKEND.WEB3FORMS_KEY)return Promise.resolve('skip');
@@ -6991,7 +6995,7 @@ html{scroll-padding-top:74px}
     var ov=document.getElementById('ijRegOv');if(!ov)return;
     var p=profile()||{};
     ['name','phone','email'].forEach(function(f){var el=document.getElementById('ijReg_'+f);if(el)el.value=p[f]||'';});
-    var tb=document.getElementById('ijReg_band');if(tb)tb.value=p.target_band||'7.0';
+    var tb=document.getElementById('ijReg_band');if(tb)tb.value=p.target_band||'7.0';var ci=document.getElementById('ijReg_course');if(ci)ci.value=p.course_interest||'';
     var done=0;try{done=(JSON.parse(localStorage.getItem('ij_completed_29_tests')||'[]')||[]).length;}catch(e){}
     var st=document.getElementById('ijRegStatus');
     if(st)st.textContent=p.name?('Registered: '+p.name+' · Target Band '+(p.target_band||'—')+' · '+done+' tests completed ei device-e. Progress ei browser-e save ache.')
@@ -7010,6 +7014,7 @@ html{scroll-padding-top:74px}
       '<label>WhatsApp number</label><input id="ijReg_phone" autocomplete="tel" inputmode="tel" placeholder="+8801XXXXXXXXX">'+
       '<label>Email</label><input id="ijReg_email" type="email" autocomplete="email" placeholder="you@example.com">'+
       '<label>Target Band</label><select id="ijReg_band"><option>6.0</option><option>6.5</option><option selected>7.0</option><option>7.5</option><option>8.0</option><option>8.5</option></select>'+
+      '<label>Course Interest (optional)</label><select id="ijReg_course"><option value="">Free Practice Only</option><option>Private Basic</option><option>Private Writing</option><option>Private Full Module</option><option>Private Reading</option><option>Private Listening</option></select>'+
       '<label class="ij-consent"><input type="checkbox" id="ijReg_consent"><span>Ami IELTS Journal-ke amar naam, WhatsApp number, email ar practice progress save korte ebong course/study update pathate sommoti dichchi. Jekono shomoy data delete chaite parbo.</span></label>'+
       '<button type="button" class="ij-reg-go" id="ijRegSave">Register</button>'+
       '<div id="ijRegDone" style="display:none;margin-top:14px;padding:14px;border:1px solid rgba(46,196,182,.45);border-radius:14px;background:rgba(46,196,182,.08)">'+
@@ -7028,7 +7033,7 @@ html{scroll-padding-top:74px}
       if(!name||(!phone&&!email)){alert('Naam ar WhatsApp number ba email dao.');return;}
       if(!document.getElementById('ijReg_consent').checked){alert('Sommoti checkbox-e tick dao.');return;}
       var p={name:name,phone:phone,email:email,target_band:document.getElementById('ijReg_band').value,
-             consent:true,created_at:new Date().toISOString(),source:'website-register-v1'};
+             course_interest:(document.getElementById('ijReg_course')||{}).value||'',consent:true,created_at:new Date().toISOString(),source:'IELTS Journal website'};
       try{localStorage.setItem(KEY,JSON.stringify(p));}catch(e){}
       refreshRegBtns();
       var doneBox=document.getElementById('ijRegDone');
@@ -7042,7 +7047,7 @@ html{scroll-padding-top:74px}
         var ml=document.getElementById('ijRegMailto');
         if(ml&&where!=='saved'){
           ml.href='mailto:'+IJ_BACKEND.FORMSUBMIT_EMAIL+'?subject='+encodeURIComponent('New Registration — IELTS Journal')
-            +'&body='+encodeURIComponent('Name: '+p.name+'\nWhatsApp: '+(p.phone||'')+'\nEmail: '+(p.email||'')+'\nTarget Band: '+(p.target_band||''));
+            +'&body='+encodeURIComponent('Name: '+p.name+'\nWhatsApp: '+(p.phone||'')+'\nEmail: '+(p.email||'')+'\nTarget Band: '+(p.target_band||'')+'\nCourse Interest: '+(p.course_interest||''));
           ml.style.display='block';
         }else if(ml){ml.style.display='none';}
         if(doneTxt)doneTxt.textContent=where==='saved'
