@@ -29767,5 +29767,188 @@ document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){
  },true);
 },700);});
 </script>
+
+<style id="ij-bank-buttons-css">
+/* Paraphrase Bank + 100 Words: hidden on homepage, open as second page */
+#ijVocab100,#ijPara{display:none!important}
+.ij-bank-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 4px}
+.ij-bank-btn{position:relative;display:flex;align-items:center;gap:12px;min-height:72px;padding:14px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.25);color:#fff;cursor:pointer;text-align:left;font:800 16px/1.2 Poppins,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 36px -16px rgba(0,0,0,.65);transition:transform .2s}
+.ij-bank-btn:hover{transform:translateY(-2px)}
+.ij-bank-btn small{display:block;font-size:11.5px;font-weight:650;opacity:.9;margin-top:3px}
+.ij-bank-btn .ij-bank-ic{flex:0 0 42px;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.ij-bank-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ij-bank-para{background:linear-gradient(135deg,#5b4bd6,#8b7bff 60%,#2ec4b6)}
+.ij-bank-vocab{background:linear-gradient(135deg,#0d9488,#2ec4b6 60%,#ffb703);color:#06251f}
+.ij-bank-page{position:fixed;inset:0;z-index:10080;background:#070b1a;overflow-y:auto;overscroll-behavior:contain;display:none}
+.ij-bank-page.open{display:block}
+.ij-bank-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px clamp(14px,4vw,32px);background:rgba(7,11,26,.92);border-bottom:1px solid rgba(255,255,255,.14);color:#fff;font:800 16px Poppins,sans-serif}
+.ij-bank-back{min-height:46px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:800 14px Poppins,sans-serif;cursor:pointer}
+.ij-bank-body{max-width:1200px;margin:0 auto;padding:8px clamp(14px,4vw,32px) 90px}
+.ij-bank-body #ijVocab100,.ij-bank-body #ijPara{padding:18px 0}
+.ij-bank-body #ijVocab100.ij-bank-show,.ij-bank-body #ijPara.ij-bank-show{display:block!important}
+.ij-bank-body .wrap{max-width:none;padding:0}
+body.ij-bank-lock{overflow:hidden!important}
+@media(max-width:640px){
+ .ij-bank-row{grid-template-columns:minmax(0,1fr);gap:10px}
+ .ij-bank-btn{min-height:66px;font-size:15px}
+ /* Speaking/Vocabulary/Grammar mobile icon overlap fix:
+    icon was 54px inside a 44px grid column, spilling over text */
+ html body .aio-card{grid-template-columns:48px minmax(0,1fr)!important;column-gap:12px!important;overflow:hidden!important}
+ html body .aio-card .aio-ic{grid-column:1!important;grid-row:1/span 3!important;justify-self:start!important;align-self:start!important;width:44px!important;height:44px!important;flex:none!important;position:relative!important;z-index:1!important;margin:0!important}
+ html body .aio-card .aio-ic svg{width:24px!important;height:24px!important}
+ html body .aio-card b,html body .aio-card span:not(.aio-ic),html body .aio-card em{min-width:0!important;overflow-wrap:break-word}
+ .ij-hero-practice button{flex-direction:column!important;align-items:flex-start!important;gap:7px!important;min-width:0!important;overflow:hidden!important}
+ .ij-hero-practice .ij-hp-ic{flex:none!important;width:34px!important;height:34px!important;position:relative!important;z-index:1!important}
+ .ij-hero-practice button>span:last-child{min-width:0;overflow-wrap:break-word}
+}
+</style>
+<script id="ij-bank-buttons-js">
+(function(){
+function ready(fn){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',fn):fn()}
+ready(function(){
+ if(document.getElementById('ijBankRow'))return;
+ var ICON={para:'<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+ vocab:'<path d="M12 6c-1.7-1.4-4-2-8-2v14c4 0 6.3.6 8 2 1.7-1.4 4-2 8-2V4c-4 0-6.3.6-8 2z"/><path d="M12 6v14"/>'};
+ function svg(p){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'}
+ var row=document.createElement('div');row.id='ijBankRow';row.className='ij-bank-row';
+ row.innerHTML=
+  '<button type="button" class="ij-bank-btn ij-bank-para" data-bank="ijPara"><span class="ij-bank-ic">'+svg(ICON.para)+'</span><span>Paraphrase Bank<small>Reading question → passage words · Bangla meaning</small></span></button>'+
+  '<button type="button" class="ij-bank-btn ij-bank-vocab" data-bank="ijVocab100"><span class="ij-bank-ic">'+svg(ICON.vocab)+'</span><span>100 More IELTS Words<small>Bangla meaning · synonym · example</small></span></button>';
+ var aio=document.querySelector('.aio-strip');
+ if(aio&&aio.parentNode)aio.parentNode.insertBefore(row,aio.nextSibling);
+ else document.body.appendChild(row);
+ var page=document.createElement('div');page.id='ijBankPage';page.className='ij-bank-page';
+ page.setAttribute('role','dialog');page.setAttribute('aria-modal','true');
+ page.innerHTML='<div class="ij-bank-head"><button type="button" class="ij-bank-back" id="ijBankBack">← Back</button><span id="ijBankTitle"></span></div><div class="ij-bank-body" id="ijBankBody"></div>';
+ document.body.appendChild(page);
+ var pushed=false,current=null;
+ function adopt(){
+   ['ijPara','ijVocab100'].forEach(function(id){
+     var sec=document.getElementById(id);
+     if(sec&&sec.parentNode!==document.getElementById('ijBankBody')){
+       document.getElementById('ijBankBody').appendChild(sec);
+       sec.classList.remove('ij-bank-show');
+     }});
+ }
+ adopt();
+ var tries=0,timer=setInterval(function(){adopt();if(++tries>20)clearInterval(timer);},300);
+ function openBank(id,title){
+   adopt();
+   var sec=document.getElementById(id);
+   if(!sec)return;
+   ['ijPara','ijVocab100'].forEach(function(x){var e=document.getElementById(x);if(e)e.classList.toggle('ij-bank-show',x===id);});
+   current=id;
+   document.getElementById('ijBankTitle').textContent=title;
+   page.classList.add('open');page.scrollTop=0;
+   document.body.classList.add('ij-bank-lock');
+   try{history.pushState({ijBank:id},'');pushed=true;}catch(e){pushed=false;}
+   document.getElementById('ijBankBack').focus();
+ }
+ function closeBank(){
+   if(!page.classList.contains('open'))return;
+   page.classList.remove('open');
+   document.body.classList.remove('ij-bank-lock');
+   current=null;
+ }
+ row.addEventListener('click',function(e){
+   var b=e.target.closest?e.target.closest('[data-bank]'):null;if(!b)return;
+   openBank(b.getAttribute('data-bank'),b.getAttribute('data-bank')==='ijPara'?'Paraphrase Bank':'100 More IELTS Words');
+ });
+ document.getElementById('ijBankBack').addEventListener('click',function(){
+   if(pushed){pushed=false;history.back();}else closeBank();
+ });
+ window.addEventListener('popstate',function(){pushed=false;closeBank();});
+ document.addEventListener('keydown',function(e){
+   if(e.key==='Escape'&&page.classList.contains('open')){
+     if(pushed){pushed=false;history.back();}else closeBank();
+   }});
+ window.IJBank={open:openBank,close:closeBank};
+});
+})();
+</script>
+
+<style id="ij-reading-cdi-premium-css">
+/* Reading viewer: true full-screen on PC (and mobile), slim bar */
+.viewer-modal.open{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;border-radius:0!important;display:flex!important;flex-direction:column!important;z-index:10060!important;background:#fff!important}
+.viewer-modal .v-bar{flex:none!important;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px!important;background:#0b1226;color:#fff}
+.viewer-modal .viewer-frame{flex:1 1 auto!important;width:100%!important;height:auto!important;min-height:0!important;border:0!important;background:#fff}
+@media(min-width:761px){.viewer-modal .v-bar{padding:8px 18px!important}}
+</style>
+<script id="ij-reading-cdi-premium-js">
+(function(){
+ var CSS=[
+ 'html,body{background:#eef1f5!important;color:#111!important}',
+ 'body{font-family:Arial,Helvetica,system-ui,sans-serif!important}',
+ /* Passage: clean white page, black text (CDI pattern, original styling) */
+ '.ij-cdi-passage,.passage-panel,.passage-card,.passage-text{background:#fff!important;color:#111!important}',
+ '.ij-cdi-passage *, .passage-panel *, .passage-card *{color:#111!important}',
+ '.ij-cdi-passage p,.ij-cdi-passage .para,.passage-text p{font-size:17px!important;line-height:1.68!important;margin:0 0 14px!important}',
+ '.ij-cdi-passage h1,.ij-cdi-passage h2,.ij-cdi-passage h3,.passage-panel h1,.passage-panel h2{color:#000!important;line-height:1.3!important}',
+ /* Questions: light grey panel, black text, clear separation */
+ '.ij-cdi-questions,.questions-panel{background:#f4f6f9!important;color:#111!important;border-left:1px solid #d7dde6!important}',
+ '.ij-cdi-questions *,.questions-panel *{color:#111!important}',
+ '.ij-cdi-questions input[type="text"],.questions-panel input[type="text"]{background:#fff!important;color:#111!important;border:1.5px solid #9aa7ba!important;border-radius:6px!important;min-height:38px;padding:6px 10px!important}',
+ '.ij-cdi-questions select,.questions-panel select{background:#fff!important;color:#111!important;border:1.5px solid #9aa7ba!important;border-radius:6px!important;min-height:38px}',
+ /* Premium highlighter */
+ '::selection{background:#ffe45c;color:#111}',
+ 'mark.ij-hl{color:#111!important;padding:0 .08em!important;border-radius:.22em!important;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone}',
+ 'mark.ij-hl-yellow{background:#ffe45c!important;box-shadow:inset 0 -2px 0 rgba(217,164,0,.55)}',
+ 'mark.ij-hl-green{background:#9fe8b1!important;box-shadow:inset 0 -2px 0 rgba(22,163,74,.5)}',
+ '.ij-hl-toolbar{background:#101828!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:999px!important;padding:6px!important;gap:6px!important;box-shadow:0 18px 44px -12px rgba(0,0,0,.55)!important}',
+ '.ij-hl-toolbar button{background:rgba(255,255,255,.1)!important;color:#fff!important;border-radius:999px!important;min-height:44px!important;padding:8px 14px!important;font:700 13px Arial,sans-serif!important;cursor:pointer}',
+ '.ij-hl-toolbar button:hover{background:rgba(255,255,255,.22)!important}',
+ /* Drills in CDI format: full-height split panels on PC */
+ '@media(min-width:761px){',
+ ' body.ij-cdi-drill{background:#eef1f5!important}',
+ ' body.ij-cdi-drill .ij-cdi-wrap{gap:0!important;padding:0!important;height:calc(100dvh - 60px)!important}',
+ ' body.ij-cdi-drill .ij-cdi-passage,body.ij-cdi-drill .ij-cdi-questions{position:static!important;max-height:none!important;height:100%!important;overflow-y:auto!important;border-radius:0!important;padding:26px 30px!important;box-sizing:border-box}',
+ ' body.ij-cdi-full .ij-cdi-passage{padding:26px 30px!important;box-sizing:border-box}',
+ ' body.ij-cdi-full .ij-cdi-questions{padding:26px 28px!important;box-sizing:border-box}',
+ '}',
+ '@media(max-width:760px){',
+ ' .ij-cdi-passage p,.ij-cdi-passage .para{font-size:16.5px!important}',
+ ' body.ij-cdi-drill .ij-cdi-passage,body.ij-cdi-drill .ij-cdi-questions{padding:18px 16px!important;box-sizing:border-box}',
+ '}'
+ ].join('\n');
+ function wrap(){
+   if(!window.ijEnhanceTest||window.__ijCdiPremium)return;
+   window.__ijCdiPremium=1;
+   var prev=window.ijEnhanceTest;
+   window.ijEnhanceTest=function(html,testId){
+     var out=prev(html,testId);
+     try{
+       var style='<style id="ij-cdi-premium">'+CSS+'</style>';
+       var i=out.toLowerCase().lastIndexOf('</body>');
+       if(i>=0)out=out.slice(0,i)+style+out.slice(i);else out=out+style;
+     }catch(e){}
+     return out;
+   };
+ }
+ wrap();
+ document.addEventListener('DOMContentLoaded',wrap);
+ setTimeout(wrap,400);setTimeout(wrap,1200);
+})();
+</script>
+
+<style id="ij-faq-button-only-css">
+/* FAQ: homepage-e shudhu button, duplicate section na */
+#ij-faq{display:none!important}
+#ijfaqOverlay #ij-faq{display:block!important;content-visibility:visible!important;contain-intrinsic-size:auto!important}
+</style>
+<script id="ij-faq-button-only-js">
+(function(){
+ function clean(){
+   document.querySelectorAll('section,div').forEach(function(el){
+     if(el.id==='ij-faq'||el.closest('#ijfaqOverlay')||el.classList.contains('ijfaq-one-wrap'))return;
+     var h=el.querySelector(':scope > h2, :scope > .wrap > h2');
+     if(h&&/frequently asked questions|common questions/i.test(h.textContent||'')&&el.querySelector('.ijfaq-item,details')){
+       el.style.display='none';el.setAttribute('aria-hidden','true');
+     }
+   });
+ }
+ document.addEventListener('DOMContentLoaded',clean);
+ setTimeout(clean,600);setTimeout(clean,1600);
+})();
+</script>
 </body>
 </html>
